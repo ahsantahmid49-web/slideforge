@@ -6,379 +6,262 @@
 <title>SlideForge — Presentation Studio</title>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Fraunces:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <style>
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0f0f11;--surface:#18181c;--surface2:#222228;--surface3:#2c2c35;
+  --border:#32323e;--accent:#6c63ff;--accent2:#ff6584;--accent3:#43e97b;
+  --text:#f0f0f5;--text2:#9090a8;--text3:#60607a;
+  --ribbon-h:50px;--panel-w:210px;--prop-w:270px;--status-h:28px;
+  --shadow:0 8px 32px rgba(0,0,0,.55);
+}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(--text);
+  height:100vh;overflow:hidden;display:flex;flex-direction:column;font-size:13px;user-select:none}
 
-:root {
-  --bg: #0f0f11;
-  --surface: #18181c;
-  --surface2: #222228;
-  --surface3: #2c2c35;
-  --border: #32323e;
-  --accent: #6c63ff;
-  --accent2: #ff6584;
-  --accent3: #43e97b;
-  --text: #f0f0f5;
-  --text2: #9090a8;
-  --text3: #60607a;
-  --slide-bg: #ffffff;
-  --ribbon-h: 48px;
-  --panel-w: 220px;
-  --prop-w: 260px;
-  --status-h: 28px;
-  --shadow: 0 8px 32px rgba(0,0,0,.5);
-}
+/* TITLEBAR */
+#titlebar{background:var(--surface);border-bottom:1px solid var(--border);
+  display:flex;align-items:center;height:40px;flex-shrink:0;z-index:100}
+#logo{display:flex;align-items:center;gap:8px;padding:0 16px;font-family:'Fraunces',serif;
+  font-size:17px;font-weight:700;color:var(--accent);border-right:1px solid var(--border);
+  height:100%;cursor:default;letter-spacing:-.3px}
+#doc-title{padding:0 12px;font-size:13px;color:var(--text2);border-right:1px solid var(--border);
+  height:100%;display:flex;align-items:center;gap:6px}
+#doc-title input{background:transparent;border:none;border-bottom:1px solid transparent;
+  outline:none;color:var(--text);font-family:inherit;font-size:13px;width:190px;
+  cursor:text;transition:border-color .2s}
+#doc-title input:focus{border-bottom-color:var(--accent)}
+.win-btn{display:flex;align-items:center;gap:6px;padding:0 14px;height:100%;
+  font-size:12px;color:var(--text2);cursor:pointer;transition:background .15s,color .15s;
+  border:none;background:transparent;font-family:inherit}
+.win-btn:hover{background:var(--surface2);color:var(--text)}
+.win-btn svg{width:14px;height:14px}
+#titlebar-right{margin-left:auto;display:flex;height:100%}
 
-body {
-  font-family: 'Plus Jakarta Sans', sans-serif;
-  background: var(--bg);
-  color: var(--text);
-  height: 100vh;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  font-size: 13px;
-  user-select: none;
-}
+/* RIBBON TABS */
+#ribbon-tabs{background:var(--surface);border-bottom:1px solid var(--border);
+  display:flex;align-items:flex-end;height:36px;padding:0 8px;gap:2px;flex-shrink:0;overflow-x:auto}
+.rtab{padding:6px 14px;border-radius:6px 6px 0 0;font-size:12px;color:var(--text2);
+  cursor:pointer;border:none;background:transparent;font-family:inherit;
+  transition:background .12s,color .12s;border-bottom:2px solid transparent}
+.rtab:hover{color:var(--text);background:var(--surface2)}
+.rtab.active{color:var(--accent);border-bottom-color:var(--accent);background:var(--surface2)}
 
-/* ─── TITLEBAR ─── */
-#titlebar {
-  background: var(--surface);
-  border-bottom: 1px solid var(--border);
-  display: flex;
-  align-items: center;
-  gap: 0;
-  height: 40px;
-  flex-shrink: 0;
-  z-index: 100;
-}
-#logo {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 0 16px;
-  font-family: 'Fraunces', serif;
-  font-size: 17px;
-  font-weight: 700;
-  color: var(--accent);
-  border-right: 1px solid var(--border);
-  height: 100%;
-  cursor: default;
-  letter-spacing: -.3px;
-}
-#logo svg { color: var(--accent); }
-#doc-title {
-  padding: 0 12px;
-  font-size: 13px;
-  color: var(--text2);
-  border-right: 1px solid var(--border);
-  height: 100%;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-#doc-title input {
-  background: transparent;
-  border: none;
-  outline: none;
-  color: var(--text);
-  font-family: inherit;
-  font-size: 13px;
-  width: 180px;
-  cursor: text;
-}
-#doc-title input:focus { border-bottom: 1px solid var(--accent); }
-.win-btn {
-  display: flex; align-items: center; gap: 6px;
-  padding: 0 14px; height: 100%;
-  font-size: 12px; color: var(--text2);
-  cursor: pointer; transition: background .15s, color .15s;
-  border: none; background: transparent;
-}
-.win-btn:hover { background: var(--surface2); color: var(--text); }
-.win-btn.primary { color: var(--accent); }
-.win-btn svg { width: 14px; height: 14px; }
-#titlebar-right { margin-left: auto; display: flex; height: 100%; }
+/* RIBBON */
+#ribbon{background:var(--surface2);border-bottom:1px solid var(--border);
+  display:flex;align-items:center;height:var(--ribbon-h);padding:0 8px;gap:2px;
+  flex-shrink:0;overflow-x:auto}
+#ribbon::-webkit-scrollbar{height:3px}
+#ribbon::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px}
+.ribbon-sep{width:1px;height:28px;background:var(--border);margin:0 5px;flex-shrink:0}
+.rb-group{display:flex;align-items:center;gap:2px;flex-shrink:0}
+.rb-label{font-size:10px;color:var(--text3);padding:0 2px 0 6px;text-transform:uppercase;
+  letter-spacing:.5px;white-space:nowrap}
+.rb-btn{display:flex;align-items:center;justify-content:center;gap:5px;
+  padding:5px 10px;border-radius:6px;border:none;background:transparent;color:var(--text2);
+  cursor:pointer;font-family:inherit;font-size:12px;transition:background .12s,color .12s;
+  white-space:nowrap;flex-shrink:0;height:36px}
+.rb-btn svg{width:15px;height:15px;flex-shrink:0}
+.rb-btn:hover{background:var(--surface3);color:var(--text)}
+.rb-btn.active{background:rgba(108,99,255,.2);color:var(--accent)}
+.rb-btn.danger:hover{background:rgba(255,101,132,.12);color:var(--accent2)}
+select.rb-select{background:var(--surface3);border:1px solid var(--border);
+  color:var(--text);font-family:inherit;font-size:12px;padding:4px 8px;
+  border-radius:6px;cursor:pointer;outline:none;height:34px}
+input[type=color].rb-color{width:28px;height:28px;border:2px solid var(--border);
+  border-radius:6px;cursor:pointer;background:none;padding:2px}
+input[type=range].rb-range{width:80px;cursor:pointer;accent-color:var(--accent)}
+.rb-num{background:var(--surface3);border:1px solid var(--border);color:var(--text);
+  font-family:inherit;font-size:12px;padding:4px 6px;border-radius:6px;
+  width:52px;outline:none;text-align:center;height:34px}
+.rb-num:focus{border-color:var(--accent)}
 
-/* ─── RIBBON ─── */
-#ribbon {
-  background: var(--surface);
-  border-bottom: 1px solid var(--border);
-  display: flex;
-  align-items: center;
-  height: var(--ribbon-h);
-  padding: 0 8px;
-  gap: 2px;
-  flex-shrink: 0;
-  overflow-x: auto;
-}
-.ribbon-sep { width: 1px; height: 28px; background: var(--border); margin: 0 4px; flex-shrink: 0; }
-.rb-group { display: flex; align-items: center; gap: 2px; flex-shrink: 0; }
-.rb-group-label { font-size: 10px; color: var(--text3); padding: 0 4px; text-transform: uppercase; letter-spacing: .5px; }
-.rb-btn {
-  display: flex; align-items: center; justify-content: center; gap: 5px;
-  padding: 5px 10px; border-radius: 6px;
-  border: none; background: transparent; color: var(--text2);
-  cursor: pointer; font-family: inherit; font-size: 12px;
-  transition: background .12s, color .12s;
-  white-space: nowrap; flex-shrink: 0;
-}
-.rb-btn svg { width: 15px; height: 15px; flex-shrink: 0; }
-.rb-btn:hover { background: var(--surface2); color: var(--text); }
-.rb-btn.active { background: rgba(108,99,255,.18); color: var(--accent); }
-.rb-btn.danger:hover { background: rgba(255,101,132,.12); color: var(--accent2); }
-select.rb-select {
-  background: var(--surface2); border: 1px solid var(--border);
-  color: var(--text); font-family: inherit; font-size: 12px;
-  padding: 4px 8px; border-radius: 6px; cursor: pointer; outline: none;
-}
-input[type=color].rb-color {
-  width: 26px; height: 26px; border: 2px solid var(--border);
-  border-radius: 6px; cursor: pointer; background: none; padding: 1px;
-}
-input[type=range] { width: 80px; cursor: pointer; accent-color: var(--accent); }
-.rb-num {
-  background: var(--surface2); border: 1px solid var(--border);
-  color: var(--text); font-family: inherit; font-size: 12px;
-  padding: 4px 8px; border-radius: 6px; width: 52px; outline: none;
-  text-align: center;
-}
-.rb-num:focus { border-color: var(--accent); }
+/* RIBBON PANELS */
+.ribbon-panel{display:none}
+.ribbon-panel.active{display:flex;align-items:center;gap:2px;width:100%}
 
-/* ─── MAIN LAYOUT ─── */
-#workspace {
-  display: flex;
-  flex: 1;
-  overflow: hidden;
-}
+/* WORKSPACE */
+#workspace{display:flex;flex:1;overflow:hidden}
 
-/* ─── SLIDE PANEL ─── */
-#slide-panel {
-  width: var(--panel-w);
-  background: var(--surface);
-  border-right: 1px solid var(--border);
-  display: flex;
-  flex-direction: column;
-  flex-shrink: 0;
-  overflow: hidden;
-}
-#panel-header {
-  padding: 10px 12px 6px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  border-bottom: 1px solid var(--border);
-}
-#panel-header span { font-size: 11px; color: var(--text3); text-transform: uppercase; letter-spacing: .5px; }
-#add-slide-btn {
-  width: 22px; height: 22px; border-radius: 5px;
-  background: var(--accent); border: none; color: #fff;
-  font-size: 16px; cursor: pointer; display: flex; align-items: center; justify-content: center;
-  transition: transform .1s, background .15s;
-}
-#add-slide-btn:hover { background: #8b85ff; transform: scale(1.1); }
-#slide-list {
-  flex: 1; overflow-y: auto; padding: 8px;
-  display: flex; flex-direction: column; gap: 6px;
-}
-#slide-list::-webkit-scrollbar { width: 4px; }
-#slide-list::-webkit-scrollbar-track { background: transparent; }
-#slide-list::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+/* SLIDE PANEL */
+#slide-panel{width:var(--panel-w);background:var(--surface);border-right:1px solid var(--border);
+  display:flex;flex-direction:column;flex-shrink:0;overflow:hidden}
+#panel-header{padding:8px 10px 6px;display:flex;align-items:center;justify-content:space-between;
+  border-bottom:1px solid var(--border);flex-shrink:0}
+#panel-header span{font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:.5px}
+#add-slide-btn{width:22px;height:22px;border-radius:5px;background:var(--accent);
+  border:none;color:#fff;font-size:16px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  transition:transform .1s,background .15s;line-height:1}
+#add-slide-btn:hover{background:#8b85ff;transform:scale(1.1)}
+#slide-list{flex:1;overflow-y:auto;padding:8px;display:flex;flex-direction:column;gap:6px}
+#slide-list::-webkit-scrollbar{width:4px}
+#slide-list::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px}
+.slide-thumb{position:relative;border-radius:6px;border:2px solid transparent;cursor:pointer;
+  overflow:hidden;transition:border-color .15s,transform .1s;background:#fff;
+  aspect-ratio:16/9;flex-shrink:0}
+.slide-thumb:hover{border-color:var(--accent2);transform:scale(1.02)}
+.slide-thumb.active{border-color:var(--accent)}
+.slide-thumb canvas{width:100%;height:100%;display:block;pointer-events:none}
+.thumb-num{position:absolute;bottom:3px;right:5px;font-size:9px;color:#fff;
+  background:rgba(0,0,0,.5);padding:1px 4px;border-radius:3px;pointer-events:none}
+.thumb-anim-badge{position:absolute;top:3px;left:4px;font-size:8px;color:#fff;
+  background:var(--accent);padding:1px 5px;border-radius:3px;pointer-events:none;display:none}
+.slide-thumb.has-anim .thumb-anim-badge{display:block}
+.thumb-del{position:absolute;top:3px;right:3px;width:18px;height:18px;border-radius:3px;
+  background:var(--accent2);color:#fff;font-size:12px;border:none;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  opacity:0;transition:opacity .15s;font-weight:bold;line-height:1}
+.slide-thumb:hover .thumb-del{opacity:1}
 
-.slide-thumb {
-  position: relative;
-  border-radius: 6px;
-  border: 2px solid transparent;
-  cursor: pointer;
-  overflow: hidden;
-  transition: border-color .15s, transform .1s;
-  background: #fff;
-  aspect-ratio: 16/9;
-  flex-shrink: 0;
-}
-.slide-thumb:hover { border-color: var(--accent2); transform: scale(1.02); }
-.slide-thumb.active { border-color: var(--accent); }
-.slide-thumb canvas { width: 100%; height: 100%; display: block; }
-.thumb-num {
-  position: absolute; bottom: 3px; right: 5px;
-  font-size: 9px; color: var(--text3); background: rgba(0,0,0,.5);
-  padding: 1px 4px; border-radius: 3px;
-}
-.thumb-del {
-  position: absolute; top: 3px; right: 3px;
-  width: 16px; height: 16px; border-radius: 3px;
-  background: var(--accent2); color: #fff; font-size: 11px;
-  border: none; cursor: pointer; display: none; align-items: center; justify-content: center;
-  font-weight: bold;
-}
-.slide-thumb:hover .thumb-del { display: flex; }
+/* CANVAS AREA */
+#canvas-area{flex:1;display:flex;align-items:center;justify-content:center;
+  overflow:hidden;background:var(--bg);
+  background-image:radial-gradient(ellipse at 50% 50%,#1c1c28 0%,#0f0f11 100%);
+  position:relative}
+#canvas-wrapper{position:relative;box-shadow:0 24px 80px rgba(0,0,0,.75),0 0 0 1px rgba(255,255,255,.06);
+  border-radius:2px;transform-origin:center center}
+#main-canvas{display:block;background:white}
 
-/* ─── CANVAS AREA ─── */
-#canvas-area {
-  flex: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  background: var(--bg);
-  background-image: radial-gradient(circle at 50% 50%, #1a1a24 0%, #0f0f11 100%);
-  position: relative;
-}
-#canvas-wrapper {
-  position: relative;
-  box-shadow: 0 20px 80px rgba(0,0,0,.7), 0 0 0 1px rgba(255,255,255,.05);
-  border-radius: 2px;
-  transform-origin: center center;
-  transition: transform .15s;
-}
-#main-canvas {
-  display: block;
-  background: white;
-  cursor: crosshair;
-}
-#canvas-overlay {
-  position: absolute;
-  top: 0; left: 0;
-  width: 100%; height: 100%;
-  pointer-events: none;
-}
+/* PROPERTIES PANEL */
+#prop-panel{width:var(--prop-w);background:var(--surface);border-left:1px solid var(--border);
+  display:flex;flex-direction:column;flex-shrink:0;overflow-y:auto}
+#prop-panel::-webkit-scrollbar{width:4px}
+#prop-panel::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px}
+.prop-section{padding:11px 12px;border-bottom:1px solid var(--border)}
+.prop-section h3{font-size:10px;color:var(--text3);text-transform:uppercase;
+  letter-spacing:.5px;margin-bottom:9px;display:flex;align-items:center;gap:6px}
+.prop-section h3 svg{width:12px;height:12px;opacity:.6}
+.prop-row{display:flex;align-items:center;gap:8px;margin-bottom:7px}
+.prop-row label{font-size:11px;color:var(--text2);flex:1;min-width:52px}
+.prop-input{background:var(--surface2);border:1px solid var(--border);color:var(--text);
+  font-family:inherit;font-size:12px;padding:4px 8px;border-radius:6px;outline:none;
+  width:80px;text-align:right}
+.prop-input:focus{border-color:var(--accent)}
+.prop-input.full{width:100%;text-align:left}
+.prop-select{background:var(--surface2);border:1px solid var(--border);color:var(--text);
+  font-family:inherit;font-size:12px;padding:4px 6px;border-radius:6px;outline:none;
+  width:100%;cursor:pointer}
+.prop-select:focus{border-color:var(--accent)}
+.prop-color{width:30px;height:24px;border:2px solid var(--border);border-radius:4px;
+  cursor:pointer;padding:1px;flex-shrink:0}
+.prop-btn{flex:1;padding:6px 4px;border-radius:6px;border:1px solid var(--border);
+  background:var(--surface2);color:var(--text2);font-family:inherit;font-size:11px;
+  cursor:pointer;transition:background .12s,color .12s;text-align:center}
+.prop-btn:hover{background:var(--surface3);color:var(--text)}
+.prop-btn.sel{background:rgba(108,99,255,.2);color:var(--accent);border-color:var(--accent)}
 
-/* ─── PROPERTIES PANEL ─── */
-#prop-panel {
-  width: var(--prop-w);
-  background: var(--surface);
-  border-left: 1px solid var(--border);
-  display: flex;
-  flex-direction: column;
-  flex-shrink: 0;
-  overflow-y: auto;
-}
-#prop-panel::-webkit-scrollbar { width: 4px; }
-#prop-panel::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
-.prop-section { padding: 12px; border-bottom: 1px solid var(--border); }
-.prop-section h3 { font-size: 10px; color: var(--text3); text-transform: uppercase; letter-spacing: .5px; margin-bottom: 10px; }
-.prop-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
-.prop-row label { font-size: 11px; color: var(--text2); flex: 1; }
-.prop-input {
-  background: var(--surface2); border: 1px solid var(--border);
-  color: var(--text); font-family: inherit; font-size: 12px;
-  padding: 4px 8px; border-radius: 6px; outline: none;
-  width: 80px; text-align: right;
-}
-.prop-input:focus { border-color: var(--accent); }
-.prop-input.full { width: 100%; text-align: left; }
-.prop-color {
-  width: 30px; height: 22px; border: 2px solid var(--border);
-  border-radius: 4px; cursor: pointer; padding: 1px;
-}
-.prop-btn {
-  flex: 1; padding: 6px; border-radius: 6px;
-  border: 1px solid var(--border); background: var(--surface2);
-  color: var(--text2); font-family: inherit; font-size: 11px;
-  cursor: pointer; transition: background .12s, color .12s;
-}
-.prop-btn:hover { background: var(--surface3); color: var(--text); }
-.prop-btn.accent { background: var(--accent); border-color: var(--accent); color: #fff; }
-.prop-btn.accent:hover { background: #8b85ff; }
+/* STATUS BAR */
+#statusbar{background:var(--surface);border-top:1px solid var(--border);
+  height:var(--status-h);display:flex;align-items:center;padding:0 14px;
+  gap:14px;flex-shrink:0;font-size:11px;color:var(--text3)}
+.status-dot{width:6px;height:6px;border-radius:50%;background:var(--accent3);flex-shrink:0}
+#zoom-controls{margin-left:auto;display:flex;align-items:center;gap:6px}
+#zoom-controls button{background:var(--surface2);border:1px solid var(--border);
+  color:var(--text2);min-width:22px;height:22px;border-radius:4px;cursor:pointer;
+  font-family:inherit;font-size:11px;display:flex;align-items:center;justify-content:center;padding:0 6px}
+#zoom-controls button:hover{background:var(--surface3);color:var(--text)}
+#zoom-val{min-width:42px;text-align:center;color:var(--text2);font-size:11px}
 
-/* ─── STATUS BAR ─── */
-#statusbar {
-  background: var(--surface);
-  border-top: 1px solid var(--border);
-  height: var(--status-h);
-  display: flex;
-  align-items: center;
-  padding: 0 16px;
-  gap: 16px;
-  flex-shrink: 0;
-  font-size: 11px;
-  color: var(--text3);
-}
-#statusbar span { display: flex; align-items: center; gap: 4px; }
-.status-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent3); }
-#zoom-controls { margin-left: auto; display: flex; align-items: center; gap: 8px; }
-#zoom-controls button {
-  background: var(--surface2); border: 1px solid var(--border);
-  color: var(--text2); width: 22px; height: 22px; border-radius: 4px;
-  cursor: pointer; font-size: 14px; display: flex; align-items: center; justify-content: center;
-}
-#zoom-controls button:hover { background: var(--surface3); color: var(--text); }
-#zoom-val { min-width: 40px; text-align: center; color: var(--text2); }
+/* MODAL BASE */
+.modal-back{position:fixed;inset:0;background:rgba(0,0,0,.65);backdrop-filter:blur(4px);
+  z-index:1000;display:none;align-items:center;justify-content:center}
+.modal-back.show{display:flex}
+.modal-box{background:var(--surface);border:1px solid var(--border);border-radius:14px;
+  padding:22px;box-shadow:var(--shadow)}
+.modal-box h2{font-size:15px;margin-bottom:16px;color:var(--text)}
+.modal-actions{display:flex;gap:10px;margin-top:16px;justify-content:flex-end}
+.btn{padding:8px 20px;border-radius:8px;border:1px solid var(--border);
+  font-family:inherit;font-size:13px;cursor:pointer;transition:.15s}
+.btn-ghost{background:transparent;color:var(--text2)}
+.btn-ghost:hover{background:var(--surface2);color:var(--text)}
+.btn-primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn-primary:hover{background:#7d75ff}
 
-/* ─── MODALS ─── */
-#modal-backdrop {
-  position: fixed; inset: 0;
-  background: rgba(0,0,0,.6);
-  backdrop-filter: blur(4px);
-  z-index: 1000;
-  display: none;
-  align-items: center;
-  justify-content: center;
-}
-#modal-backdrop.show { display: flex; }
-.modal {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 24px;
-  width: 440px;
-  box-shadow: var(--shadow);
-}
-.modal h2 { font-size: 16px; margin-bottom: 16px; color: var(--text); }
-.modal-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.theme-card {
-  border: 2px solid var(--border); border-radius: 8px;
-  aspect-ratio: 16/9; cursor: pointer; overflow: hidden;
-  transition: border-color .15s, transform .1s;
-}
-.theme-card:hover { border-color: var(--accent); transform: scale(1.03); }
-.theme-card.selected { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(108,99,255,.3); }
-.modal-actions { display: flex; gap: 10px; margin-top: 16px; justify-content: flex-end; }
-.btn { padding: 8px 20px; border-radius: 8px; border: 1px solid var(--border); font-family: inherit; font-size: 13px; cursor: pointer; transition: .15s; }
-.btn-ghost { background: transparent; color: var(--text2); }
-.btn-ghost:hover { background: var(--surface2); color: var(--text); }
-.btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
-.btn-primary:hover { background: #8b85ff; }
+/* LAYOUT MODAL */
+#layout-modal .modal-box{width:460px}
+.theme-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.theme-card{border:2px solid var(--border);border-radius:8px;cursor:pointer;overflow:hidden;
+  transition:border-color .15s,transform .1s}
+.theme-card:hover{border-color:var(--accent);transform:scale(1.03)}
+.theme-card.selected{border-color:var(--accent);box-shadow:0 0 0 3px rgba(108,99,255,.25)}
+.theme-card canvas{display:block;width:100%}
+.theme-card-label{text-align:center;font-size:11px;color:var(--text2);padding:5px 0 4px;
+  background:var(--surface2)}
 
-/* ─── CONTEXT MENU ─── */
-#ctx-menu {
-  position: fixed;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 4px;
-  box-shadow: var(--shadow);
-  z-index: 500;
-  display: none;
-  min-width: 160px;
-}
-.ctx-item {
-  padding: 7px 12px; border-radius: 5px; cursor: pointer;
-  font-size: 12px; color: var(--text2);
-  display: flex; align-items: center; gap: 8px;
-  transition: background .1s, color .1s;
-}
-.ctx-item:hover { background: var(--surface2); color: var(--text); }
-.ctx-item.danger:hover { background: rgba(255,101,132,.1); color: var(--accent2); }
-.ctx-sep { height: 1px; background: var(--border); margin: 3px 0; }
+/* ANIMATION MODAL */
+#anim-modal .modal-box{width:600px;max-height:88vh;overflow-y:auto}
+#anim-modal .modal-box::-webkit-scrollbar{width:4px}
+#anim-modal .modal-box::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px}
+.anim-obj-list{display:flex;flex-direction:column;gap:6px;margin-bottom:14px;max-height:220px;overflow-y:auto}
+.anim-obj-list::-webkit-scrollbar{width:4px}
+.anim-obj-list::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px}
+.anim-obj-row{display:flex;align-items:center;gap:8px;padding:8px 10px;
+  background:var(--surface2);border-radius:8px;border:1px solid var(--border);cursor:pointer;
+  transition:border-color .15s}
+.anim-obj-row:hover{border-color:var(--accent)}
+.anim-obj-row.selected{border-color:var(--accent);background:rgba(108,99,255,.1)}
+.anim-obj-icon{width:28px;height:28px;border-radius:6px;background:var(--surface3);
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:13px}
+.anim-obj-info{flex:1;min-width:0}
+.anim-obj-name{font-size:12px;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.anim-obj-anim{font-size:10px;color:var(--accent);margin-top:1px}
+.anim-config{background:var(--surface2);border-radius:10px;padding:14px;
+  border:1px solid var(--border);margin-bottom:12px}
+.anim-config h4{font-size:11px;color:var(--text3);text-transform:uppercase;
+  letter-spacing:.5px;margin-bottom:10px}
+.anim-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:12px}
+.anim-type-card{border:2px solid var(--border);border-radius:8px;padding:10px 6px;
+  text-align:center;cursor:pointer;transition:border-color .15s,background .15s;
+  background:var(--surface3)}
+.anim-type-card:hover{border-color:var(--accent)}
+.anim-type-card.sel{border-color:var(--accent);background:rgba(108,99,255,.15)}
+.anim-type-card .anim-icon{font-size:22px;margin-bottom:4px}
+.anim-type-card span{font-size:10px;color:var(--text2);display:block}
+.anim-row{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.anim-row label{font-size:11px;color:var(--text2);width:90px;flex-shrink:0}
+.anim-row input,.anim-row select{flex:1;background:var(--surface3);border:1px solid var(--border);
+  color:var(--text);font-family:inherit;font-size:12px;padding:5px 8px;border-radius:6px;outline:none}
+.anim-row input:focus,.anim-row select:focus{border-color:var(--accent)}
+.timeline{border:1px solid var(--border);border-radius:8px;overflow:hidden;
+  background:var(--surface3);margin-top:10px}
+.timeline-header{display:flex;padding:6px 10px;background:var(--surface2);
+  border-bottom:1px solid var(--border);font-size:10px;color:var(--text3);
+  text-transform:uppercase;letter-spacing:.5px}
+.timeline-row{display:flex;align-items:center;gap:8px;padding:6px 10px;
+  border-bottom:1px solid var(--border);font-size:11px;color:var(--text2)}
+.timeline-row:last-child{border-bottom:none}
+.timeline-row:hover{background:rgba(255,255,255,.03)}
+.timeline-bar-track{flex:1;background:var(--bg);border-radius:4px;height:12px;
+  position:relative;overflow:hidden;cursor:pointer}
+.timeline-bar{position:absolute;height:100%;border-radius:4px;background:var(--accent);
+  opacity:.7;transition:width .1s}
+.timeline-order{width:20px;text-align:center;font-size:10px;color:var(--text3);
+  background:var(--surface);border:1px solid var(--border);border-radius:3px;
+  padding:0 3px;cursor:grab}
+.preview-btn{display:flex;align-items:center;gap:6px;padding:8px 16px;border-radius:8px;
+  border:1px solid var(--accent);background:transparent;color:var(--accent);
+  font-family:inherit;font-size:12px;cursor:pointer;transition:background .15s}
+.preview-btn:hover{background:rgba(108,99,255,.15)}
 
-/* ─── TOOLTIP ─── */
-.tooltip { position: relative; }
-.tooltip::after {
-  content: attr(data-tip);
-  position: absolute; bottom: calc(100% + 6px); left: 50%;
-  transform: translateX(-50%);
-  background: var(--surface3); color: var(--text);
-  font-size: 11px; padding: 4px 8px; border-radius: 5px;
-  white-space: nowrap; pointer-events: none; opacity: 0;
-  transition: opacity .15s; border: 1px solid var(--border);
-  z-index: 200;
-}
-.tooltip:hover::after { opacity: 1; }
+/* CONTEXT MENU */
+#ctx-menu{position:fixed;background:var(--surface);border:1px solid var(--border);
+  border-radius:8px;padding:4px;box-shadow:var(--shadow);z-index:500;display:none;min-width:168px}
+.ctx-item{padding:7px 12px;border-radius:5px;cursor:pointer;font-size:12px;color:var(--text2);
+  display:flex;align-items:center;gap:8px;transition:background .1s,color .1s}
+.ctx-item:hover{background:var(--surface2);color:var(--text)}
+.ctx-item.danger:hover{background:rgba(255,101,132,.1);color:var(--accent2)}
+.ctx-sep{height:1px;background:var(--border);margin:3px 4px}
 
-/* ─── SCROLLBAR GLOBAL ─── */
-::-webkit-scrollbar { width: 6px; height: 6px; }
-::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+/* TOOLTIP */
+[data-tip]{position:relative}
+[data-tip]::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 7px);left:50%;
+  transform:translateX(-50%);background:var(--surface3);color:var(--text);font-size:11px;
+  padding:4px 9px;border-radius:5px;white-space:nowrap;pointer-events:none;opacity:0;
+  transition:opacity .15s;border:1px solid var(--border);z-index:300}
+[data-tip]:hover::after{opacity:1}
+
+::-webkit-scrollbar{width:6px;height:6px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px}
 </style>
 </head>
 <body>
@@ -387,1271 +270,1563 @@ input[type=range] { width: 80px; cursor: pointer; accent-color: var(--accent); }
 <div id="titlebar">
   <div id="logo">
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-      <rect x="2" y="3" width="20" height="14" rx="2"/>
-      <path d="M8 21h8M12 17v4"/>
-    </svg>
-    SlideForge
+      <rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/>
+    </svg>SlideForge
   </div>
   <div id="doc-title">
-    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/>
+    </svg>
     <input type="text" id="file-name" value="Untitled Presentation" spellcheck="false">
   </div>
   <div id="titlebar-right">
-    <button class="win-btn tooltip" data-tip="Present (F5)" onclick="startPresent()">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-      Present
+    <button class="win-btn" data-tip="Present (F5)" onclick="startPresent()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><polygon points="5 3 19 12 5 21 5 3"/></svg>Present
     </button>
-    <button class="win-btn tooltip" data-tip="Export as HTML" onclick="exportHTML()">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-      Export
+    <button class="win-btn" data-tip="Export HTML" onclick="exportHTML()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Export
     </button>
   </div>
+</div>
+
+<!-- RIBBON TABS -->
+<div id="ribbon-tabs">
+  <button class="rtab active" onclick="switchTab('home')">Home</button>
+  <button class="rtab" onclick="switchTab('insert')">Insert</button>
+  <button class="rtab" onclick="switchTab('design')">Design</button>
+  <button class="rtab" onclick="switchTab('animations')">Animations ✨</button>
+  <button class="rtab" onclick="switchTab('view')">View</button>
 </div>
 
 <!-- RIBBON -->
 <div id="ribbon">
-  <!-- Insert -->
-  <div class="rb-group">
-    <span class="rb-group-label">Insert</span>
-    <button class="rb-btn tooltip" data-tip="Text Box" onclick="setTool('text')">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="8" y1="8" x2="11" y2="8"/></svg>Text
-    </button>
-    <button class="rb-btn tooltip" data-tip="Rectangle" onclick="setTool('rect')">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/></svg>Rect
-    </button>
-    <button class="rb-btn tooltip" data-tip="Ellipse" onclick="setTool('ellipse')">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="12" rx="10" ry="7"/></svg>Circle
-    </button>
-    <button class="rb-btn tooltip" data-tip="Arrow / Line" onclick="setTool('arrow')">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></svg>Arrow
-    </button>
-    <button class="rb-btn tooltip" data-tip="Image" onclick="insertImage()">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>Image
-    </button>
-  </div>
-  <div class="ribbon-sep"></div>
 
-  <!-- Text Format -->
-  <div class="rb-group">
-    <span class="rb-group-label">Text</span>
-    <select class="rb-select" id="font-family" onchange="applyTextProp()">
-      <option>Georgia</option>
-      <option>Arial</option>
-      <option selected>Plus Jakarta Sans</option>
-      <option>Courier New</option>
-      <option>Impact</option>
-      <option>Trebuchet MS</option>
-    </select>
-    <input type="number" class="rb-num" id="font-size" value="24" min="6" max="200" onchange="applyTextProp()">
-    <button class="rb-btn tooltip" data-tip="Bold" id="btn-bold" onclick="toggleTextStyle('bold')">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 4h8a4 4 0 010 8H6z"/><path d="M6 12h9a4 4 0 010 8H6z"/></svg>
-    </button>
-    <button class="rb-btn tooltip" data-tip="Italic" id="btn-italic" onclick="toggleTextStyle('italic')">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="4" x2="10" y2="4"/><line x1="14" y1="20" x2="5" y2="20"/><line x1="15" y1="4" x2="9" y2="20"/></svg>
-    </button>
-    <button class="rb-btn tooltip" data-tip="Underline" id="btn-underline" onclick="toggleTextStyle('underline')">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3v7a6 6 0 0012 0V3"/><line x1="4" y1="21" x2="20" y2="21"/></svg>
-    </button>
-    <input type="color" class="rb-color tooltip" id="text-color" value="#1a1a2e" data-tip="Text Color" onchange="applyTextProp()">
+  <!-- HOME TAB -->
+  <div class="ribbon-panel active" id="tab-home">
+    <div class="rb-group">
+      <button id="tb-select" class="rb-btn active" data-tip="Select (V)" onclick="setTool('select')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4l7 18 3-7 7-3L4 4z"/></svg>Select
+      </button>
+      <button id="tb-text" class="rb-btn" data-tip="Text (T)" onclick="setTool('text')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M9 9h6M12 9v6"/></svg>Text
+      </button>
+      <button id="tb-rect" class="rb-btn" data-tip="Rectangle (R)" onclick="setTool('rect')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/></svg>Rect
+      </button>
+      <button id="tb-ellipse" class="rb-btn" data-tip="Ellipse (E)" onclick="setTool('ellipse')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="12" rx="10" ry="7"/></svg>Oval
+      </button>
+      <button id="tb-line" class="rb-btn" data-tip="Line (L)" onclick="setTool('line')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="20" x2="20" y2="4"/></svg>Line
+      </button>
+      <button id="tb-arrow" class="rb-btn" data-tip="Arrow (W)" onclick="setTool('arrow')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></svg>Arrow
+      </button>
+    </div>
+    <div class="ribbon-sep"></div>
+    <div class="rb-group">
+      <select class="rb-select" id="font-family" onchange="applyTextProp()">
+        <option>Georgia</option><option>Arial</option>
+        <option selected>Plus Jakarta Sans</option><option>Courier New</option>
+        <option>Impact</option><option>Trebuchet MS</option>
+        <option>Times New Roman</option><option>Verdana</option>
+      </select>
+      <input type="number" class="rb-num" id="font-size" value="24" min="6" max="200" onchange="applyTextProp()" title="Font size">
+      <button class="rb-btn" id="btn-bold" data-tip="Bold" onclick="toggleTextStyle('bold')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 4h8a4 4 0 010 8H6z"/><path d="M6 12h9a4 4 0 010 8H6z"/></svg>
+      </button>
+      <button class="rb-btn" id="btn-italic" data-tip="Italic" onclick="toggleTextStyle('italic')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="4" x2="10" y2="4"/><line x1="14" y1="20" x2="5" y2="20"/><line x1="15" y1="4" x2="9" y2="20"/></svg>
+      </button>
+      <button class="rb-btn" id="btn-underline" data-tip="Underline" onclick="toggleTextStyle('underline')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3v7a6 6 0 0012 0V3"/><line x1="4" y1="21" x2="20" y2="21"/></svg>
+      </button>
+      <input type="color" class="rb-color" id="text-color" value="#1a1a2e" data-tip="Text Color" onchange="applyTextProp()">
+    </div>
+    <div class="ribbon-sep"></div>
+    <div class="rb-group">
+      <button class="rb-btn" data-tip="Align Left" onclick="setTextAlign('left')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="15" y2="12"/><line x1="3" y1="18" x2="18" y2="18"/></svg>
+      </button>
+      <button class="rb-btn" data-tip="Center" onclick="setTextAlign('center')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="6" y1="12" x2="18" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
+      </button>
+      <button class="rb-btn" data-tip="Align Right" onclick="setTextAlign('right')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="9" y1="12" x2="21" y2="12"/><line x1="6" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="ribbon-sep"></div>
+    <div class="rb-group">
+      <button class="rb-btn" data-tip="Undo (Ctrl+Z)" onclick="undo()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 14 4 9 9 4"/><path d="M20 20v-7a4 4 0 00-4-4H4"/></svg>Undo
+      </button>
+      <button class="rb-btn" data-tip="Redo (Ctrl+Y)" onclick="redo()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 14 20 9 15 4"/><path d="M4 20v-7a4 4 0 014-4h12"/></svg>Redo
+      </button>
+      <button class="rb-btn danger" data-tip="Delete (Del)" onclick="deleteSelected()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6"/></svg>Delete
+      </button>
+      <button class="rb-btn" data-tip="Duplicate (Ctrl+D)" onclick="duplicateSelected()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>Copy
+      </button>
+    </div>
   </div>
-  <div class="ribbon-sep"></div>
 
-  <!-- Align -->
-  <div class="rb-group">
-    <span class="rb-group-label">Align</span>
-    <button class="rb-btn tooltip" data-tip="Align Left" onclick="setTextAlign('left')">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="15" y2="12"/><line x1="3" y1="18" x2="18" y2="18"/></svg>
-    </button>
-    <button class="rb-btn tooltip" data-tip="Center" onclick="setTextAlign('center')">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="6" y1="12" x2="18" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
-    </button>
-    <button class="rb-btn tooltip" data-tip="Align Right" onclick="setTextAlign('right')">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="9" y1="12" x2="21" y2="12"/><line x1="6" y1="18" x2="21" y2="18"/></svg>
-    </button>
+  <!-- INSERT TAB -->
+  <div class="ribbon-panel" id="tab-insert">
+    <div class="rb-group">
+      <button class="rb-btn" onclick="insertImage()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>Image
+      </button>
+      <button class="rb-btn" onclick="insertTextBox()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M9 9h6M12 9v6"/></svg>Text Box
+      </button>
+      <button class="rb-btn" onclick="insertShape('rect')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/></svg>Rectangle
+      </button>
+      <button class="rb-btn" onclick="insertShape('ellipse')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="12" rx="10" ry="7"/></svg>Ellipse
+      </button>
+      <button class="rb-btn" onclick="insertShape('triangle')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 3 22 21 2 21 12 3"/></svg>Triangle
+      </button>
+      <button class="rb-btn" onclick="insertShape('star')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>Star
+      </button>
+      <button class="rb-btn" onclick="insertArrow()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></svg>Arrow
+      </button>
+    </div>
+    <div class="ribbon-sep"></div>
+    <div class="rb-group">
+      <button class="rb-btn" onclick="addSlide()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4M9 10h6M12 7v6"/></svg>New Slide
+      </button>
+      <button class="rb-btn" onclick="duplicateSlide()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>Dup. Slide
+      </button>
+    </div>
   </div>
-  <div class="ribbon-sep"></div>
 
-  <!-- Shape Style -->
-  <div class="rb-group">
-    <span class="rb-group-label">Shape</span>
-    <input type="color" class="rb-color tooltip" id="fill-color" value="#6c63ff" data-tip="Fill Color" onchange="applyShapeProp()">
-    <input type="color" class="rb-color tooltip" id="stroke-color" value="#4a4390" data-tip="Border Color" onchange="applyShapeProp()">
-    <input type="range" id="opacity-slider" min="10" max="100" value="100" oninput="applyOpacity(this.value)" title="Opacity">
-    <input type="number" class="rb-num" id="stroke-width" value="2" min="0" max="20" onchange="applyShapeProp()">
+  <!-- DESIGN TAB -->
+  <div class="ribbon-panel" id="tab-design">
+    <div class="rb-group">
+      <span class="rb-label">Fill</span>
+      <input type="color" class="rb-color" id="fill-color" value="#6c63ff" data-tip="Fill Color" onchange="applyShapeProp()">
+      <span class="rb-label">Border</span>
+      <input type="color" class="rb-color" id="stroke-color" value="#4a4390" data-tip="Border Color" onchange="applyShapeProp()">
+      <span class="rb-label">Size</span>
+      <input type="number" class="rb-num" id="stroke-width" value="2" min="0" max="20" title="Border width" onchange="applyShapeProp()">
+      <span class="rb-label">Opacity</span>
+      <input type="range" class="rb-range" id="opacity-slider" min="0" max="100" value="100" title="Opacity" oninput="applyOpacity(this.value)">
+      <span id="opacity-val" style="font-size:11px;color:var(--text3);min-width:28px">100%</span>
+    </div>
+    <div class="ribbon-sep"></div>
+    <div class="rb-group">
+      <span class="rb-label">Shadow</span>
+      <input type="color" class="rb-color" id="shadow-color" value="#000000" data-tip="Shadow Color" onchange="applyShapeProp()">
+      <input type="number" class="rb-num" id="shadow-blur" value="0" min="0" max="40" title="Shadow blur" onchange="applyShapeProp()">
+      <span class="rb-label">Corner</span>
+      <input type="number" class="rb-num" id="corner-radius" value="0" min="0" max="100" title="Corner radius" onchange="applyShapeProp()">
+    </div>
+    <div class="ribbon-sep"></div>
+    <div class="rb-group">
+      <button class="rb-btn" onclick="openLayoutModal()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>Layout
+      </button>
+      <button class="rb-btn danger" onclick="clearSlide()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6"/></svg>Clear
+      </button>
+    </div>
   </div>
-  <div class="ribbon-sep"></div>
 
-  <!-- Actions -->
-  <div class="rb-group">
-    <span class="rb-group-label">Actions</span>
-    <button class="rb-btn tooltip" data-tip="Undo (Ctrl+Z)" onclick="undo()">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 14 4 9 9 4"/><path d="M20 20v-7a4 4 0 00-4-4H4"/></svg>
-    </button>
-    <button class="rb-btn tooltip" data-tip="Redo (Ctrl+Y)" onclick="redo()">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 14 20 9 15 4"/><path d="M4 20v-7a4 4 0 014-4h12"/></svg>
-    </button>
-    <button class="rb-btn tooltip danger" data-tip="Delete Selected" onclick="deleteSelected()">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg>
-    </button>
-    <button class="rb-btn tooltip" data-tip="Duplicate Selected" onclick="duplicateSelected()">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
-    </button>
-    <button class="rb-btn tooltip" data-tip="Slide Layout" onclick="openThemeModal()">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>Layout
-    </button>
-    <button class="rb-btn tooltip" data-tip="Clear Slide" onclick="clearSlide()">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>Clear
-    </button>
+  <!-- ANIMATIONS TAB -->
+  <div class="ribbon-panel" id="tab-animations">
+    <div class="rb-group">
+      <button class="rb-btn active" onclick="openAnimModal()" style="background:rgba(108,99,255,.2);color:var(--accent)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>Animation Editor
+      </button>
+      <button class="rb-btn" onclick="previewAnimations()" data-tip="Preview slide animations">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>Preview
+      </button>
+      <button class="rb-btn danger" onclick="removeAllAnimations()" data-tip="Remove all animations from slide">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>Clear Anims
+      </button>
+    </div>
+    <div class="ribbon-sep"></div>
+    <div class="rb-group">
+      <span class="rb-label">Slide Transition</span>
+      <select class="rb-select" id="slide-transition" onchange="applySlideTransition()">
+        <option value="none">None</option>
+        <option value="fade">Fade</option>
+        <option value="slide-left">Slide Left</option>
+        <option value="slide-right">Slide Right</option>
+        <option value="slide-up">Slide Up</option>
+        <option value="zoom-in">Zoom In</option>
+        <option value="zoom-out">Zoom Out</option>
+        <option value="flip">Flip</option>
+        <option value="dissolve">Dissolve</option>
+        <option value="wipe">Wipe</option>
+      </select>
+      <span class="rb-label">Speed</span>
+      <input type="number" class="rb-num" id="transition-dur" value="600" min="100" max="3000" title="Duration ms" onchange="applySlideTransition()">
+    </div>
+    <div class="ribbon-sep"></div>
+    <div class="rb-group">
+      <span class="rb-label">Auto-play</span>
+      <input type="number" class="rb-num" id="slide-delay" value="0" min="0" max="30000" title="Auto-advance ms (0=manual)" onchange="applySlideTransition()">
+      <span style="font-size:10px;color:var(--text3)">ms (0=off)</span>
+    </div>
   </div>
+
+  <!-- VIEW TAB -->
+  <div class="ribbon-panel" id="tab-view">
+    <div class="rb-group">
+      <button class="rb-btn" onclick="changeZoom(-0.1)" data-tip="Zoom Out">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="8" y1="11" x2="14" y2="11"/></svg>Zoom Out
+      </button>
+      <button class="rb-btn" onclick="changeZoom(0.1)" data-tip="Zoom In">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>Zoom In
+      </button>
+      <button class="rb-btn" onclick="resetZoom()">Fit to Window</button>
+      <button class="rb-btn" onclick="setZoom(1)">100%</button>
+    </div>
+    <div class="ribbon-sep"></div>
+    <div class="rb-group">
+      <button class="rb-btn" onclick="toggleGrid()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>Grid
+      </button>
+      <button class="rb-btn" onclick="toggleRuler()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="8" width="20" height="8" rx="1"/><line x1="6" y1="8" x2="6" y2="13"/><line x1="10" y1="8" x2="10" y2="11"/><line x1="14" y1="8" x2="14" y2="13"/><line x1="18" y1="8" x2="18" y2="11"/></svg>Ruler
+      </button>
+    </div>
+  </div>
+
 </div>
 
-<!-- MAIN WORKSPACE -->
+<!-- WORKSPACE -->
 <div id="workspace">
   <!-- Slide Panel -->
   <div id="slide-panel">
     <div id="panel-header">
-      <span>Slides</span>
-      <button id="add-slide-btn" onclick="addSlide()" title="Add Slide">+</button>
+      <span>Slides (<span id="slide-total">1</span>)</span>
+      <button id="add-slide-btn" onclick="addSlide()" title="New Slide">+</button>
     </div>
     <div id="slide-list"></div>
   </div>
 
-  <!-- Canvas Area -->
-  <div id="canvas-area" oncontextmenu="return false;">
+  <!-- Canvas -->
+  <div id="canvas-area" id="canvas-area">
+    <canvas id="ruler-h" style="position:absolute;top:0;left:0;display:none;pointer-events:none;z-index:5"></canvas>
+    <canvas id="ruler-v" style="position:absolute;top:0;left:0;display:none;pointer-events:none;z-index:5"></canvas>
     <div id="canvas-wrapper">
       <canvas id="main-canvas" width="960" height="540"></canvas>
+      <canvas id="grid-canvas" width="960" height="540" style="position:absolute;top:0;left:0;pointer-events:none;display:none;opacity:.18"></canvas>
     </div>
   </div>
 
   <!-- Properties Panel -->
   <div id="prop-panel">
     <div class="prop-section">
-      <h3>Slide</h3>
-      <div class="prop-row">
-        <label>Background</label>
-        <input type="color" class="prop-color" id="bg-color" value="#ffffff" onchange="changeSlideBackground(this.value)">
+      <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/></svg>Slide</h3>
+      <div class="prop-row"><label>BG Color 1</label><input type="color" class="prop-color" id="bg-color" value="#ffffff" onchange="changeSlideBackground(this.value)"></div>
+      <div class="prop-row"><label>BG Color 2</label><input type="color" class="prop-color" id="bg-color2" value="#f0f0ff" onchange="changeSlideBackground2(this.value)"></div>
+      <div style="display:flex;gap:5px;margin-bottom:6px">
+        <button class="prop-btn sel" id="bg-btn-solid" onclick="setBgStyle('solid')">Solid</button>
+        <button class="prop-btn" id="bg-btn-gradient" onclick="setBgStyle('gradient')">Gradient</button>
+        <button class="prop-btn" id="bg-btn-pattern" onclick="setBgStyle('pattern')">Dots</button>
       </div>
-      <div class="prop-row">
-        <label>Gradient</label>
-        <input type="color" class="prop-color" id="bg-color2" value="#f0f0ff" onchange="changeSlideBackground2(this.value)">
-      </div>
-      <div style="display:flex;gap:6px;margin-bottom:4px">
-        <button class="prop-btn" onclick="setBgStyle('solid')">Solid</button>
-        <button class="prop-btn" onclick="setBgStyle('gradient')">Gradient</button>
-        <button class="prop-btn" onclick="setBgStyle('pattern')">Pattern</button>
-      </div>
+      <div class="prop-row"><label>Transition</label><span id="slide-trans-badge" style="font-size:10px;color:var(--accent);background:rgba(108,99,255,.12);padding:2px 6px;border-radius:4px">None</span></div>
     </div>
 
     <div class="prop-section" id="obj-props" style="display:none">
-      <h3>Object</h3>
-      <div class="prop-row"><label>X</label><input type="number" class="prop-input" id="prop-x" onchange="updateObjProp()"></div>
-      <div class="prop-row"><label>Y</label><input type="number" class="prop-input" id="prop-y" onchange="updateObjProp()"></div>
-      <div class="prop-row"><label>W</label><input type="number" class="prop-input" id="prop-w" onchange="updateObjProp()"></div>
-      <div class="prop-row"><label>H</label><input type="number" class="prop-input" id="prop-h" onchange="updateObjProp()"></div>
-      <div class="prop-row"><label>Rotate</label><input type="number" class="prop-input" id="prop-rot" value="0" onchange="updateObjProp()">°</div>
-      <div class="prop-row"><label>Opacity</label><input type="number" class="prop-input" id="prop-opacity" value="100" min="0" max="100" onchange="updateObjProp()">%</div>
+      <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 010 14.14M4.93 4.93a10 10 0 000 14.14"/></svg>Object</h3>
+      <div class="prop-row"><label>X</label><input type="number" class="prop-input" id="prop-x" oninput="updateObjProp('x',this.value)"></div>
+      <div class="prop-row"><label>Y</label><input type="number" class="prop-input" id="prop-y" oninput="updateObjProp('y',this.value)"></div>
+      <div class="prop-row"><label>Width</label><input type="number" class="prop-input" id="prop-w" oninput="updateObjProp('w',this.value)"></div>
+      <div class="prop-row"><label>Height</label><input type="number" class="prop-input" id="prop-h" oninput="updateObjProp('h',this.value)"></div>
+      <div class="prop-row"><label>Rotate °</label><input type="number" class="prop-input" id="prop-rot" value="0" oninput="updateObjProp('rot',this.value)"></div>
+      <div class="prop-row"><label>Opacity %</label><input type="number" class="prop-input" id="prop-opacity" value="100" min="0" max="100" oninput="updateObjProp('opacity',this.value)"></div>
+      <div style="display:flex;gap:5px;margin-bottom:4px">
+        <button class="prop-btn" onclick="bringForward()">Forward</button>
+        <button class="prop-btn" onclick="sendBackward()">Back</button>
+      </div>
+      <div style="display:flex;gap:5px">
+        <button class="prop-btn" onclick="bringToFront()">To Front</button>
+        <button class="prop-btn" onclick="sendToBack()">To Back</button>
+      </div>
+    </div>
+
+    <div class="prop-section" id="anim-prop-section" style="display:none">
+      <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>Animation</h3>
+      <div id="anim-quick-info" style="font-size:11px;color:var(--text2);margin-bottom:8px">No animation set</div>
+      <button class="prop-btn" style="width:100%;margin-bottom:4px" onclick="openAnimModal()">Edit Animation…</button>
+      <button class="prop-btn" style="width:100%" onclick="removeObjAnimation()">Remove Animation</button>
     </div>
 
     <div class="prop-section" id="text-props" style="display:none">
-      <h3>Text Content</h3>
-      <textarea id="text-edit" class="prop-input full" rows="4" style="resize:vertical;height:80px;line-height:1.5" oninput="updateTextContent()"></textarea>
+      <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/></svg>Text</h3>
+      <textarea id="text-edit" class="prop-input full" rows="4" style="resize:vertical;min-height:72px;line-height:1.5;user-select:text" oninput="updateTextContent()"></textarea>
+      <div class="prop-row" style="margin-top:6px"><label>Line Ht</label><input type="number" class="prop-input" id="prop-lineheight" value="1.38" min="0.8" max="3" step="0.05" oninput="updateObjProp('lineHeight',this.value)"></div>
     </div>
 
     <div class="prop-section">
-      <h3>Slide Notes</h3>
-      <textarea id="slide-notes" class="prop-input full" rows="4" style="resize:vertical;height:80px;line-height:1.5;font-size:11px" placeholder="Add speaker notes..."></textarea>
+      <h3>Speaker Notes</h3>
+      <textarea id="slide-notes" class="prop-input full" rows="4" style="resize:vertical;min-height:68px;line-height:1.5;font-size:11px;user-select:text" placeholder="Speaker notes…"></textarea>
     </div>
 
     <div class="prop-section">
-      <h3>Order</h3>
-      <div style="display:flex;gap:6px">
-        <button class="prop-btn" onclick="bringForward()">Forward</button>
-        <button class="prop-btn" onclick="sendBackward()">Backward</button>
-      </div>
-      <div style="display:flex;gap:6px;margin-top:6px">
-        <button class="prop-btn" onclick="bringToFront()">Front</button>
-        <button class="prop-btn" onclick="sendToBack()">Back</button>
-      </div>
-    </div>
-
-    <div class="prop-section">
-      <h3>Snap & Guides</h3>
-      <div class="prop-row">
-        <label>Snap to grid</label>
-        <input type="checkbox" id="snap-grid" checked style="width:16px;height:16px;cursor:pointer">
-      </div>
-      <div class="prop-row">
-        <label>Grid size</label>
-        <input type="number" class="prop-input" id="grid-size" value="20" min="5" max="100">
-      </div>
+      <h3>Grid & Snap</h3>
+      <div class="prop-row"><label>Snap to grid</label><input type="checkbox" id="snap-grid" checked style="width:15px;height:15px;cursor:pointer;accent-color:var(--accent)"></div>
+      <div class="prop-row"><label>Grid size px</label><input type="number" class="prop-input" id="grid-size" value="20" min="5" max="100" onchange="drawGrid()"></div>
     </div>
   </div>
 </div>
 
 <!-- STATUS BAR -->
 <div id="statusbar">
-  <span><div class="status-dot"></div> <span id="tool-label">Select</span></span>
-  <span id="slide-counter">Slide 1 of 1</span>
+  <div class="status-dot"></div>
+  <span id="tool-label">Select</span>
+  <span id="slide-counter">Slide 1 / 1</span>
   <span id="obj-count">0 objects</span>
-  <span id="coords-display">x: 0, y: 0</span>
+  <span id="coords-display">x:0, y:0</span>
   <div id="zoom-controls">
-    <button onclick="changeZoom(-10)">−</button>
+    <button onclick="changeZoom(-0.1)">−</button>
     <span id="zoom-val">100%</span>
-    <button onclick="changeZoom(10)">+</button>
-    <button onclick="resetZoom()" style="width:auto;padding:0 8px;font-size:11px">Fit</button>
+    <button onclick="changeZoom(0.1)">+</button>
+    <button onclick="resetZoom()">Fit</button>
   </div>
 </div>
 
-<!-- THEME MODAL -->
-<div id="modal-backdrop" onclick="closeModal(event)">
-  <div class="modal" onclick="e=>e.stopPropagation()">
-    <h2>Choose Layout</h2>
-    <div class="modal-grid" id="theme-grid"></div>
+<!-- LAYOUT MODAL -->
+<div class="modal-back" id="layout-modal">
+  <div class="modal-box">
+    <h2>Choose Slide Layout</h2>
+    <div class="theme-grid" id="theme-grid"></div>
     <div class="modal-actions">
-      <button class="btn btn-ghost" onclick="closeModal()">Cancel</button>
+      <button class="btn btn-ghost" onclick="closeLayoutModal()">Cancel</button>
       <button class="btn btn-primary" onclick="applyLayout()">Apply</button>
+    </div>
+  </div>
+</div>
+
+<!-- ANIMATION MODAL -->
+<div class="modal-back" id="anim-modal">
+  <div class="modal-box">
+    <h2>✨ Animation Editor</h2>
+
+    <p style="font-size:11px;color:var(--text3);margin-bottom:12px">Select an object below then configure its entrance animation.</p>
+
+    <div class="anim-obj-list" id="anim-obj-list"></div>
+
+    <div class="anim-config" id="anim-config">
+      <h4>Animation Type — <span id="anim-selected-name" style="color:var(--accent)">select an object above</span></h4>
+
+      <div class="anim-grid" id="anim-type-grid">
+        <!-- filled by JS -->
+      </div>
+
+      <div id="anim-settings" style="display:none">
+        <div class="anim-row">
+          <label>Easing</label>
+          <select id="anim-easing">
+            <option value="ease">Ease</option>
+            <option value="ease-in">Ease In</option>
+            <option value="ease-out">Ease Out</option>
+            <option value="ease-in-out">Ease In-Out</option>
+            <option value="linear">Linear</option>
+            <option value="bounce">Bounce</option>
+            <option value="elastic">Elastic</option>
+            <option value="back">Back</option>
+          </select>
+        </div>
+        <div class="anim-row">
+          <label>Duration (ms)</label>
+          <input type="number" id="anim-duration" value="600" min="100" max="5000" step="50">
+        </div>
+        <div class="anim-row">
+          <label>Delay (ms)</label>
+          <input type="number" id="anim-delay" value="0" min="0" max="10000" step="50">
+        </div>
+        <div class="anim-row">
+          <label>Direction</label>
+          <select id="anim-direction">
+            <option value="normal">Normal</option>
+            <option value="reverse">Reverse</option>
+            <option value="alternate">Alternate</option>
+          </select>
+        </div>
+        <div class="anim-row">
+          <label>Trigger</label>
+          <select id="anim-trigger">
+            <option value="on-click">On Click</option>
+            <option value="with-prev">With Previous</option>
+            <option value="after-prev">After Previous</option>
+            <option value="auto">Auto (on enter)</option>
+          </select>
+        </div>
+        <div class="anim-row" id="anim-repeat-row">
+          <label>Repeat</label>
+          <select id="anim-repeat">
+            <option value="1">Once</option>
+            <option value="2">Twice</option>
+            <option value="3">3×</option>
+            <option value="infinite">Loop</option>
+          </select>
+        </div>
+        <!-- Custom transform controls -->
+        <div id="anim-custom-block" style="display:none">
+          <div style="font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:.5px;margin:10px 0 6px">Custom Start State</div>
+          <div class="anim-row"><label>Start X offset</label><input type="number" id="anim-tx" value="0" step="5"> px</div>
+          <div class="anim-row"><label>Start Y offset</label><input type="number" id="anim-ty" value="0" step="5"> px</div>
+          <div class="anim-row"><label>Start Scale</label><input type="number" id="anim-scale" value="1" min="0" max="5" step="0.05"></div>
+          <div class="anim-row"><label>Start Rotation</label><input type="number" id="anim-rotate-start" value="0" step="5"> °</div>
+          <div class="anim-row"><label>Start Opacity</label><input type="number" id="anim-opacity-start" value="0" min="0" max="1" step="0.05"></div>
+        </div>
+        <div style="margin-top:12px">
+          <button class="preview-btn" onclick="previewSingleAnim()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            Preview this animation
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- TIMELINE -->
+    <div class="timeline" id="anim-timeline" style="display:none">
+      <div class="timeline-header">
+        <span style="width:20px">#</span>
+        <span style="flex:1;margin-left:8px">Object</span>
+        <span style="width:100px;margin-left:8px">Type</span>
+        <span style="flex:1;margin-left:8px">Timeline</span>
+        <span style="width:60px;margin-left:8px">Delay</span>
+      </div>
+      <div id="timeline-rows"></div>
+    </div>
+
+    <div class="modal-actions">
+      <button class="btn btn-ghost" onclick="closeAnimModal()">Close</button>
+      <button class="btn btn-primary" onclick="saveAnimation()">Apply Animation</button>
     </div>
   </div>
 </div>
 
 <!-- CONTEXT MENU -->
 <div id="ctx-menu">
-  <div class="ctx-item" onclick="ctxAction('duplicate')">
-    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>Duplicate
-  </div>
+  <div class="ctx-item" onclick="ctxAction('duplicate')"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>Duplicate</div>
+  <div class="ctx-item" onclick="ctxAction('animObj')"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>Animate…</div>
   <div class="ctx-item" onclick="ctxAction('front')">Bring to Front</div>
   <div class="ctx-item" onclick="ctxAction('back')">Send to Back</div>
   <div class="ctx-sep"></div>
-  <div class="ctx-item" onclick="ctxAction('copy')">
-    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>Copy
-  </div>
+  <div class="ctx-item" onclick="ctxAction('copy')">Copy</div>
   <div class="ctx-item" onclick="ctxAction('paste')">Paste</div>
   <div class="ctx-sep"></div>
-  <div class="ctx-item danger" onclick="ctxAction('delete')">
-    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6"/></svg>Delete
-  </div>
+  <div class="ctx-item danger" onclick="ctxAction('delete')">Delete</div>
 </div>
 
 <input type="file" id="image-input" accept="image/*" style="display:none" onchange="handleImageFile(event)">
-
 <script>
-// ═══════════════════════════════════════════════════════════
-// STATE
-// ═══════════════════════════════════════════════════════════
-const canvas = document.getElementById('main-canvas');
-const ctx = canvas.getContext('2d');
-const CANVAS_W = 960, CANVAS_H = 540;
+'use strict';
+// ══════════════════════════════════════════════
+// GLOBALS
+// ══════════════════════════════════════════════
+const canvas  = document.getElementById('main-canvas');
+const ctx     = canvas.getContext('2d');
+const gridCvs = document.getElementById('grid-canvas');
+const gridCtx = gridCvs.getContext('2d');
+const CW=960, CH=540, HS=8;
 
-let slides = [];
-let currentSlideIdx = 0;
-let selectedId = null;
-let tool = 'select';
-let zoom = 1;
-let isDragging = false;
-let isResizing = false;
-let isDrawing = false;
-let drawStart = null;
-let dragOffset = { x: 0, y: 0 };
-let resizeHandle = null;
-let clipboard = null;
-let history = [];
-let historyIdx = -1;
-let textEditingId = null;
-let bgStyle = 'solid';
-const HANDLE_SIZE = 8;
+let slides=[], curIdx=0, selId=null, tool='select', zoom=1;
+let isDragging=false, isResizing=false, isDrawing=false;
+let drawStart=null, dragOff={x:0,y:0}, resizeDir=null, resizeSnap={};
+let clipboard=null, history=[], historyIdx=-1;
+let showGrid=false, showRuler=false;
+let animEditObjId=null, animSelectedType=null;
 
-// Slide layout templates
-const LAYOUTS = [
-  { name: 'Blank', bg: '#ffffff', bg2: '#ffffff', objects: [] },
-  {
-    name: 'Title', bg: '#1a1a2e', bg2: '#16213e', bgStyle: 'gradient',
-    objects: [
-      { type:'text', x:80, y:160, w:800, h:80, text:'Click to add title', fontSize:48, fontFamily:'Georgia', color:'#ffffff', bold:true, italic:false, underline:false, align:'center', fill:'transparent', stroke:'transparent', strokeWidth:0, opacity:1, rotation:0 },
-      { type:'text', x:120, y:270, w:720, h:50, text:'Subtitle goes here', fontSize:28, fontFamily:'Plus Jakarta Sans', color:'#aaaacc', bold:false, italic:false, underline:false, align:'center', fill:'transparent', stroke:'transparent', strokeWidth:0, opacity:1, rotation:0 }
-    ]
-  },
-  {
-    name: 'Content', bg: '#ffffff', bg2: '#f4f4ff', bgStyle: 'gradient',
-    objects: [
-      { type:'text', x:40, y:30, w:880, h:60, text:'Section Title', fontSize:36, fontFamily:'Fraunces', color:'#2a2a4a', bold:true, italic:false, underline:false, align:'left', fill:'transparent', stroke:'transparent', strokeWidth:0, opacity:1, rotation:0 },
-      { type:'rect', x:40, y:90, w:140, h:6, fill:'#6c63ff', stroke:'transparent', strokeWidth:0, opacity:1, rotation:0 },
-      { type:'text', x:40, y:120, w:880, h:320, text:'• Add your content here\n• Key point 2\n• Key point 3', fontSize:22, fontFamily:'Plus Jakarta Sans', color:'#444466', bold:false, italic:false, underline:false, align:'left', fill:'transparent', stroke:'transparent', strokeWidth:0, opacity:1, rotation:0 }
-    ]
-  },
-  {
-    name: 'Two Column', bg: '#f9f9ff', bg2: '#f9f9ff', bgStyle: 'solid',
-    objects: [
-      { type:'text', x:40, y:30, w:880, h:60, text:'Two Column Layout', fontSize:34, fontFamily:'Fraunces', color:'#2a2a4a', bold:true, italic:false, underline:false, align:'center', fill:'transparent', stroke:'transparent', strokeWidth:0, opacity:1, rotation:0 },
-      { type:'rect', x:40, y:100, w:420, h:380, fill:'#ededff', stroke:'#d0d0f0', strokeWidth:1, opacity:1, rotation:0 },
-      { type:'rect', x:500, y:100, w:420, h:380, fill:'#ededff', stroke:'#d0d0f0', strokeWidth:1, opacity:1, rotation:0 },
-      { type:'text', x:60, y:120, w:380, h:340, text:'Left column content', fontSize:18, fontFamily:'Plus Jakarta Sans', color:'#444466', bold:false, italic:false, underline:false, align:'left', fill:'transparent', stroke:'transparent', strokeWidth:0, opacity:1, rotation:0 },
-      { type:'text', x:520, y:120, w:380, h:340, text:'Right column content', fontSize:18, fontFamily:'Plus Jakarta Sans', color:'#444466', bold:false, italic:false, underline:false, align:'left', fill:'transparent', stroke:'transparent', strokeWidth:0, opacity:1, rotation:0 }
-    ]
-  }
+// ══════════════════════════════════════════════
+// ANIMATION TYPES
+// ══════════════════════════════════════════════
+const ANIM_TYPES = [
+  { id:'fade-in',     label:'Fade In',      icon:'💧', cat:'entrance' },
+  { id:'fade-out',    label:'Fade Out',     icon:'💨', cat:'exit'     },
+  { id:'slide-left',  label:'Slide Left',   icon:'⬅️', cat:'entrance' },
+  { id:'slide-right', label:'Slide Right',  icon:'➡️', cat:'entrance' },
+  { id:'slide-up',    label:'Slide Up',     icon:'⬆️', cat:'entrance' },
+  { id:'slide-down',  label:'Slide Down',   icon:'⬇️', cat:'entrance' },
+  { id:'zoom-in',     label:'Zoom In',      icon:'🔍', cat:'entrance' },
+  { id:'zoom-out',    label:'Zoom Out',     icon:'🔎', cat:'exit'     },
+  { id:'spin',        label:'Spin',         icon:'🌀', cat:'emphasis' },
+  { id:'bounce',      label:'Bounce',       icon:'🏀', cat:'emphasis' },
+  { id:'flip-x',      label:'Flip X',       icon:'↔️', cat:'emphasis' },
+  { id:'flip-y',      label:'Flip Y',       icon:'↕️', cat:'emphasis' },
+  { id:'shake',       label:'Shake',        icon:'📳', cat:'emphasis' },
+  { id:'pulse',       label:'Pulse',        icon:'💓', cat:'emphasis' },
+  { id:'swing',       label:'Swing',        icon:'🎵', cat:'emphasis' },
+  { id:'typewriter',  label:'Typewriter',   icon:'⌨️', cat:'entrance' },
+  { id:'wipe-left',   label:'Wipe Left',    icon:'🪟', cat:'entrance' },
+  { id:'wipe-right',  label:'Wipe Right',   icon:'🪟', cat:'entrance' },
+  { id:'custom',      label:'Custom',       icon:'⚙️', cat:'custom'   },
 ];
 
-// ═══════════════════════════════════════════════════════════
-// SLIDE MANAGEMENT
-// ═══════════════════════════════════════════════════════════
-function createSlide(template = 0) {
-  const layout = LAYOUTS[template];
-  const slide = {
-    id: Date.now() + Math.random(),
-    bg: layout.bg || '#ffffff',
-    bg2: layout.bg2 || '#ffffff',
-    bgStyle: layout.bgStyle || 'solid',
-    notes: '',
-    objects: (layout.objects || []).map(o => ({ ...o, id: genId() }))
-  };
-  return slide;
+// Easing functions
+const EASINGS = {
+  'ease':        t => t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2,
+  'ease-in':     t => t*t*t,
+  'ease-out':    t => 1-Math.pow(1-t,3),
+  'ease-in-out': t => t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,
+  'linear':      t => t,
+  'bounce':      t => { const n1=7.5625,d1=2.75; if(t<1/d1){return n1*t*t}else if(t<2/d1){return n1*(t-=1.5/d1)*t+.75}else if(t<2.5/d1){return n1*(t-=2.25/d1)*t+.9375}else{return n1*(t-=2.625/d1)*t+.984375} },
+  'elastic':     t => t===0?0:t===1?1:Math.pow(2,-10*t)*Math.sin((t*10-0.75)*(2*Math.PI)/3)+1,
+  'back':        t => { const c1=1.70158; return (c1+1)*t*t*t-c1*t*t }
+};
+
+// ══════════════════════════════════════════════
+// LAYOUTS
+// ══════════════════════════════════════════════
+const LAYOUTS=[
+  {name:'Blank',bg:'#ffffff',bg2:'#ffffff',bgStyle:'solid',objects:[]},
+  {name:'Title Slide',bg:'#1a1a2e',bg2:'#16213e',bgStyle:'gradient',objects:[
+    {type:'text',x:80,y:160,w:800,h:90,text:'Click to add title',fontSize:52,fontFamily:'Georgia',color:'#ffffff',bold:true,italic:false,underline:false,align:'center',opacity:1,rotation:0,lineHeight:1.38},
+    {type:'text',x:120,y:272,w:720,h:55,text:'Subtitle goes here',fontSize:26,fontFamily:'Plus Jakarta Sans',color:'#aaaacc',bold:false,italic:false,underline:false,align:'center',opacity:1,rotation:0,lineHeight:1.38}
+  ]},
+  {name:'Content',bg:'#ffffff',bg2:'#f2f2ff',bgStyle:'gradient',objects:[
+    {type:'text',x:40,y:28,w:880,h:64,text:'Section Title',fontSize:36,fontFamily:'Fraunces',color:'#2a2a4a',bold:true,italic:false,underline:false,align:'left',opacity:1,rotation:0,lineHeight:1.38},
+    {type:'rect',x:40,y:95,w:150,h:6,fill:'#6c63ff',stroke:'transparent',strokeWidth:0,cornerRadius:3,opacity:1,rotation:0},
+    {type:'text',x:40,y:118,w:880,h:360,text:'• Add your content here\n• Key point two\n• Key point three',fontSize:22,fontFamily:'Plus Jakarta Sans',color:'#3a3a5a',bold:false,italic:false,underline:false,align:'left',opacity:1,rotation:0,lineHeight:1.5}
+  ]},
+  {name:'Two Column',bg:'#f8f8ff',bg2:'#f8f8ff',bgStyle:'solid',objects:[
+    {type:'text',x:40,y:28,w:880,h:62,text:'Two Column Layout',fontSize:34,fontFamily:'Fraunces',color:'#2a2a4a',bold:true,italic:false,underline:false,align:'center',opacity:1,rotation:0,lineHeight:1.38},
+    {type:'rect',x:40,y:100,w:420,h:390,fill:'#eeeeff',stroke:'#d0d0f0',strokeWidth:1,cornerRadius:8,opacity:1,rotation:0},
+    {type:'rect',x:500,y:100,w:420,h:390,fill:'#eeeeff',stroke:'#d0d0f0',strokeWidth:1,cornerRadius:8,opacity:1,rotation:0},
+    {type:'text',x:58,y:118,w:386,h:355,text:'Left column\n\nAdd content here',fontSize:18,fontFamily:'Plus Jakarta Sans',color:'#444466',bold:false,italic:false,underline:false,align:'left',opacity:1,rotation:0,lineHeight:1.5},
+    {type:'text',x:518,y:118,w:386,h:355,text:'Right column\n\nAdd content here',fontSize:18,fontFamily:'Plus Jakarta Sans',color:'#444466',bold:false,italic:false,underline:false,align:'left',opacity:1,rotation:0,lineHeight:1.5}
+  ]}
+];
+
+// ══════════════════════════════════════════════
+// UTILS
+// ══════════════════════════════════════════════
+function genId(){return Math.random().toString(36).slice(2,9)+Date.now().toString(36)}
+function clamp(v,lo,hi){return Math.max(lo,Math.min(hi,v))}
+function snapVal(v){
+  if(!document.getElementById('snap-grid').checked) return Math.round(v);
+  const gs=parseInt(document.getElementById('grid-size').value)||20;
+  return Math.round(v/gs)*gs;
 }
 
-function addSlide(template = 0) {
-  saveHistory();
-  const slide = createSlide(template);
-  slides.splice(currentSlideIdx + 1, 0, slide);
-  switchSlide(currentSlideIdx + 1);
-  renderSlideList();
+// ══════════════════════════════════════════════
+// RIBBON TABS
+// ══════════════════════════════════════════════
+function switchTab(name){
+  document.querySelectorAll('.rtab').forEach((t,i)=>{
+    const tabs=['home','insert','design','animations','view'];
+    t.classList.toggle('active', tabs[i]===name);
+  });
+  document.querySelectorAll('.ribbon-panel').forEach(p=>p.classList.remove('active'));
+  const panel=document.getElementById('tab-'+name);
+  if(panel) panel.classList.add('active');
+  if(name==='animations') updateAnimBadges();
 }
 
-function switchSlide(idx) {
-  if (idx < 0 || idx >= slides.length) return;
-  saveCurrentSlideState();
-  currentSlideIdx = idx;
-  selectedId = null;
-  textEditingId = null;
-  loadSlideToCanvas();
-  renderSlideList();
-  updateStatus();
-  updatePropPanel();
-  document.getElementById('slide-notes').value = slides[currentSlideIdx].notes || '';
-  document.getElementById('bg-color').value = slides[currentSlideIdx].bg || '#ffffff';
-  document.getElementById('bg-color2').value = slides[currentSlideIdx].bg2 || '#ffffff';
+// ══════════════════════════════════════════════
+// SLIDES
+// ══════════════════════════════════════════════
+function makeSlide(tmplIdx=0){
+  const t=LAYOUTS[clamp(tmplIdx,0,LAYOUTS.length-1)];
+  return{id:genId(),bg:t.bg||'#ffffff',bg2:t.bg2||'#ffffff',bgStyle:t.bgStyle||'solid',
+    notes:'',transition:'none',transitionDur:600,autoDelay:0,
+    objects:(t.objects||[]).map(o=>({...o,id:genId(),animation:null}))};
+}
+function addSlide(tmplIdx=0){saveHistory();const s=makeSlide(tmplIdx);slides.splice(curIdx+1,0,s);goTo(curIdx+1)}
+function duplicateSlide(){saveHistory();const s=JSON.parse(JSON.stringify(slides[curIdx],(k,v)=>k==='_img'?undefined:v));s.id=genId();s.objects.forEach(o=>o.id=genId());const imgs={};slides[curIdx].objects.forEach(o=>{if(o._img)imgs[o.id]=o._img});s.objects.forEach(o=>{if(imgs[o.id])o._img=imgs[o.id]});slides.splice(curIdx+1,0,s);goTo(curIdx+1)}
+function deleteSlide(idx){if(slides.length<=1){alert('Cannot delete the only slide.');return}saveHistory();slides.splice(idx,1);goTo(clamp(curIdx,0,slides.length-1))}
+function goTo(idx){idx=clamp(idx,0,slides.length-1);curIdx=idx;selId=null;renderSlideList();redraw();updateStatus();updatePropPanel();syncSlideUI()}
+function syncSlideUI(){
+  const s=slides[curIdx];
+  document.getElementById('slide-notes').value=s.notes||'';
+  document.getElementById('bg-color').value=s.bg||'#ffffff';
+  document.getElementById('bg-color2').value=s.bg2||'#ffffff';
+  ['solid','gradient','pattern'].forEach(k=>document.getElementById('bg-btn-'+k).classList.toggle('sel',s.bgStyle===k));
+  document.getElementById('slide-transition').value=s.transition||'none';
+  document.getElementById('transition-dur').value=s.transitionDur||600;
+  document.getElementById('slide-delay').value=s.autoDelay||0;
+  document.getElementById('slide-trans-badge').textContent=s.transition&&s.transition!=='none'?s.transition:'None';
 }
 
-function saveCurrentSlideState() {
-  // Slide state is always in slides[] array, canvas just reflects it
-}
-
-function deleteSlide(idx) {
-  if (slides.length <= 1) return;
-  saveHistory();
-  slides.splice(idx, 1);
-  if (currentSlideIdx >= slides.length) currentSlideIdx = slides.length - 1;
-  switchSlide(currentSlideIdx);
-  renderSlideList();
-}
-
-function renderSlideList() {
-  const list = document.getElementById('slide-list');
-  list.innerHTML = '';
-  slides.forEach((slide, i) => {
-    const div = document.createElement('div');
-    div.className = 'slide-thumb' + (i === currentSlideIdx ? ' active' : '');
-    div.onclick = () => switchSlide(i);
-    div.oncontextmenu = (e) => { e.preventDefault(); switchSlide(i); };
-
-    const mini = document.createElement('canvas');
-    mini.width = 192; mini.height = 108;
-    renderSlideToCanvas(slide, mini, 0.2);
-    div.appendChild(mini);
-
-    const num = document.createElement('span');
-    num.className = 'thumb-num';
-    num.textContent = i + 1;
-    div.appendChild(num);
-
-    const del = document.createElement('button');
-    del.className = 'thumb-del';
-    del.textContent = '×';
-    del.onclick = (e) => { e.stopPropagation(); deleteSlide(i); };
-    div.appendChild(del);
-
+// ══════════════════════════════════════════════
+// SLIDE LIST THUMBNAILS
+// ══════════════════════════════════════════════
+function renderSlideList(){
+  const list=document.getElementById('slide-list');
+  list.innerHTML='';
+  document.getElementById('slide-total').textContent=slides.length;
+  slides.forEach((slide,i)=>{
+    const div=document.createElement('div');
+    const hasAnim=slide.objects.some(o=>o.animation&&o.animation.type);
+    div.className='slide-thumb'+(i===curIdx?' active':'')+(hasAnim?' has-anim':'');
+    div.addEventListener('click',()=>goTo(i));
+    div.addEventListener('contextmenu',e=>{e.preventDefault();goTo(i)});
+    const mini=document.createElement('canvas');mini.width=192;mini.height=108;
+    paintSlide(slide,mini);div.appendChild(mini);
+    const badge=document.createElement('span');badge.className='thumb-anim-badge';badge.textContent='✨';div.appendChild(badge);
+    const num=document.createElement('span');num.className='thumb-num';num.textContent=i+1;div.appendChild(num);
+    const del=document.createElement('button');del.className='thumb-del';del.textContent='×';
+    del.title='Delete slide';del.addEventListener('click',e=>{e.stopPropagation();deleteSlide(i)});div.appendChild(del);
     list.appendChild(div);
   });
 }
 
-// ═══════════════════════════════════════════════════════════
-// RENDERING
-// ═══════════════════════════════════════════════════════════
-function renderSlideToCanvas(slide, targetCanvas, scale = 1) {
-  const c = targetCanvas.getContext('2d');
-  const w = targetCanvas.width, h = targetCanvas.height;
-
-  // Background
-  if (slide.bgStyle === 'gradient') {
-    const grad = c.createLinearGradient(0, 0, w, h);
-    grad.addColorStop(0, slide.bg);
-    grad.addColorStop(1, slide.bg2);
-    c.fillStyle = grad;
-  } else if (slide.bgStyle === 'pattern') {
-    c.fillStyle = slide.bg;
-    c.fillRect(0, 0, w, h);
-    c.fillStyle = slide.bg2 + '22';
-    for (let x = 0; x < w; x += 20 * scale) {
-      for (let y = 0; y < h; y += 20 * scale) {
-        c.fillRect(x, y, 10 * scale, 10 * scale);
-      }
-    }
-    return;
-  } else {
-    c.fillStyle = slide.bg;
-  }
-  c.fillRect(0, 0, w, h);
-
-  // Objects
-  slide.objects.forEach(obj => drawObject(c, obj, scale, false));
+// ══════════════════════════════════════════════
+// PAINT
+// ══════════════════════════════════════════════
+function paintSlide(slide,tc){
+  const c=tc.getContext('2d');
+  const W=tc.width,H=tc.height,sc=W/CW;
+  // background
+  if(slide.bgStyle==='gradient'){
+    const g=c.createLinearGradient(0,0,W,H);
+    g.addColorStop(0,slide.bg||'#fff');g.addColorStop(1,slide.bg2||'#fff');
+    c.fillStyle=g;c.fillRect(0,0,W,H);
+  } else if(slide.bgStyle==='pattern'){
+    c.fillStyle=slide.bg||'#fff';c.fillRect(0,0,W,H);
+    const step=Math.max(4,Math.round(24*sc));
+    c.fillStyle=(slide.bg2||'#aaaaff')+'55';
+    for(let px=step;px<W;px+=step)for(let py=step;py<H;py+=step){c.beginPath();c.arc(px,py,Math.max(1,Math.round(2.5*sc)),0,Math.PI*2);c.fill()}
+  } else {c.fillStyle=slide.bg||'#fff';c.fillRect(0,0,W,H)}
+  slide.objects.forEach(obj=>paintObj(c,obj,sc,false));
 }
 
-function drawObject(c, obj, scale = 1, selected = false) {
+function paintObj(c,obj,sc,selected,animState){
   c.save();
-  const x = obj.x * scale, y = obj.y * scale;
-  const w = obj.w * scale, h = obj.h * scale;
-  c.globalAlpha = obj.opacity ?? 1;
-
-  // Rotation
-  if (obj.rotation) {
-    c.translate(x + w/2, y + h/2);
-    c.rotate(obj.rotation * Math.PI / 180);
-    c.translate(-(x + w/2), -(y + h/2));
+  // apply animation state if provided
+  let alpha=clamp(obj.opacity??1,0,1);
+  let tx=0,ty=0,scaleX=1,scaleY=1,rotExtra=0,clipW=null;
+  if(animState){
+    alpha*=(animState.opacity??1);
+    tx=animState.tx||0; ty=animState.ty||0;
+    scaleX=animState.scaleX??1; scaleY=animState.scaleY??1;
+    rotExtra=animState.rotation||0; clipW=animState.clipW??null;
   }
-
-  if (obj.type === 'rect') {
-    c.fillStyle = obj.fill;
-    c.strokeStyle = obj.stroke;
-    c.lineWidth = obj.strokeWidth * scale;
+  c.globalAlpha=clamp(alpha,0,1);
+  const x=obj.x*sc,y=obj.y*sc,w=obj.w*sc,h=obj.h*sc;
+  const cx=x+w/2, cy=y+h/2;
+  c.translate(cx+tx*sc,cy+ty*sc);
+  if(obj.rotation||rotExtra) c.rotate(((obj.rotation||0)+rotExtra)*Math.PI/180);
+  c.scale(scaleX,scaleY);
+  c.translate(-cx,-cy);
+  // shadow
+  if(obj.shadowBlur>0){c.shadowColor=obj.shadowColor||'rgba(0,0,0,.4)';c.shadowBlur=obj.shadowBlur*sc;c.shadowOffsetX=2*sc;c.shadowOffsetY=2*sc}
+  if(clipW!==null){c.beginPath();c.rect(x,y,w*clipW,h);c.clip()}
+  if(obj.type==='rect'){
+    c.fillStyle=obj.fill||'transparent';c.strokeStyle=obj.stroke||'transparent';c.lineWidth=(obj.strokeWidth||0)*sc;
     c.beginPath();
-    c.roundRect ? c.roundRect(x, y, w, h, (obj.radius||0) * scale) : c.rect(x, y, w, h);
-    if (obj.fill && obj.fill !== 'transparent') c.fill();
-    if (obj.stroke && obj.stroke !== 'transparent' && obj.strokeWidth > 0) c.stroke();
-
-  } else if (obj.type === 'ellipse') {
-    c.fillStyle = obj.fill;
-    c.strokeStyle = obj.stroke;
-    c.lineWidth = obj.strokeWidth * scale;
+    if(typeof c.roundRect==='function'&&(obj.cornerRadius||0)>0)c.roundRect(x,y,w,h,(obj.cornerRadius||0)*sc);
+    else c.rect(x,y,w,h);
+    if(obj.fill&&obj.fill!=='transparent')c.fill();
+    if(obj.stroke&&obj.stroke!=='transparent'&&(obj.strokeWidth||0)>0)c.stroke();
+  } else if(obj.type==='ellipse'){
+    c.fillStyle=obj.fill||'transparent';c.strokeStyle=obj.stroke||'transparent';c.lineWidth=(obj.strokeWidth||0)*sc;
+    c.beginPath();c.ellipse(x+w/2,y+h/2,Math.max(1,w/2),Math.max(1,h/2),0,0,Math.PI*2);
+    if(obj.fill&&obj.fill!=='transparent')c.fill();
+    if(obj.stroke&&obj.stroke!=='transparent'&&(obj.strokeWidth||0)>0)c.stroke();
+  } else if(obj.type==='triangle'){
+    c.fillStyle=obj.fill||'transparent';c.strokeStyle=obj.stroke||'transparent';c.lineWidth=(obj.strokeWidth||0)*sc;
+    c.beginPath();c.moveTo(x+w/2,y);c.lineTo(x+w,y+h);c.lineTo(x,y+h);c.closePath();
+    if(obj.fill&&obj.fill!=='transparent')c.fill();
+    if(obj.stroke&&obj.stroke!=='transparent'&&(obj.strokeWidth||0)>0)c.stroke();
+  } else if(obj.type==='star'){
+    c.fillStyle=obj.fill||'transparent';c.strokeStyle=obj.stroke||'transparent';c.lineWidth=(obj.strokeWidth||0)*sc;
+    const outerR=Math.min(w,h)/2,innerR=outerR*0.4,pts=5;
     c.beginPath();
-    c.ellipse(x + w/2, y + h/2, w/2, h/2, 0, 0, Math.PI * 2);
-    if (obj.fill && obj.fill !== 'transparent') c.fill();
-    if (obj.stroke && obj.stroke !== 'transparent' && obj.strokeWidth > 0) c.stroke();
-
-  } else if (obj.type === 'arrow') {
-    c.strokeStyle = obj.stroke || obj.fill || '#333';
-    c.lineWidth = (obj.strokeWidth || 2) * scale;
-    c.beginPath();
-    c.moveTo(x, y + h/2);
-    c.lineTo(x + w, y + h/2);
-    c.stroke();
-    // Arrow head
-    const hs = Math.max(6, 12 * scale);
-    c.beginPath();
-    c.moveTo(x + w, y + h/2);
-    c.lineTo(x + w - hs, y + h/2 - hs/2);
-    c.lineTo(x + w - hs, y + h/2 + hs/2);
+    for(let i=0;i<pts*2;i++){
+      const r=i%2===0?outerR:innerR;
+      const a=(i*Math.PI/pts)-Math.PI/2;
+      i===0?c.moveTo(x+w/2+r*Math.cos(a),y+h/2+r*Math.sin(a)):c.lineTo(x+w/2+r*Math.cos(a),y+h/2+r*Math.sin(a));
+    }
     c.closePath();
-    c.fillStyle = obj.stroke || obj.fill || '#333';
-    c.fill();
-
-  } else if (obj.type === 'text') {
-    const fontStyle = (obj.italic ? 'italic ' : '') + (obj.bold ? 'bold ' : '');
-    const fontSize = obj.fontSize * scale;
-    c.font = `${fontStyle}${fontSize}px "${obj.fontFamily || 'Plus Jakarta Sans'}"`;
-    c.fillStyle = obj.color || '#000';
-    c.textBaseline = 'top';
-    c.textAlign = obj.align || 'left';
-    const lines = (obj.text || '').split('\n');
-    const lineH = fontSize * 1.35;
-    let tx = x;
-    if (obj.align === 'center') tx = x + w/2;
-    if (obj.align === 'right') tx = x + w;
-    lines.forEach((line, li) => {
-      const ty = y + li * lineH;
-      c.fillText(line, tx, ty, w);
-      if (obj.underline) {
-        const tw = c.measureText(line).width;
-        let ulx = tx;
-        if (obj.align === 'center') ulx = tx - tw/2;
-        if (obj.align === 'right') ulx = tx - tw;
-        c.beginPath();
-        c.moveTo(ulx, ty + lineH * 0.85);
-        c.lineTo(ulx + Math.min(tw, w), ty + lineH * 0.85);
-        c.strokeStyle = obj.color || '#000';
-        c.lineWidth = scale;
-        c.stroke();
+    if(obj.fill&&obj.fill!=='transparent')c.fill();
+    if(obj.stroke&&obj.stroke!=='transparent'&&(obj.strokeWidth||0)>0)c.stroke();
+  } else if(obj.type==='line'){
+    c.strokeStyle=obj.stroke||obj.fill||'#333';c.lineWidth=(obj.strokeWidth||2)*sc;c.lineCap='round';
+    c.beginPath();c.moveTo(x,y+h/2);c.lineTo(x+w,y+h/2);c.stroke();
+  } else if(obj.type==='arrow'){
+    const x1=obj.x1!==undefined?obj.x1*sc:x, y1=obj.y1!==undefined?obj.y1*sc:y+h/2;
+    const x2=obj.x2!==undefined?obj.x2*sc:x+w, y2=obj.y2!==undefined?obj.y2*sc:y+h/2;
+    const col=obj.stroke||obj.fill||'#333';
+    c.strokeStyle=col;c.fillStyle=col;c.lineWidth=(obj.strokeWidth||2)*sc;c.lineCap='round';
+    c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);c.stroke();
+    const angle=Math.atan2(y2-y1,x2-x1),hs=14*sc;
+    c.beginPath();c.moveTo(x2,y2);
+    c.lineTo(x2-hs*Math.cos(angle-Math.PI/7),y2-hs*Math.sin(angle-Math.PI/7));
+    c.lineTo(x2-hs*Math.cos(angle+Math.PI/7),y2-hs*Math.sin(angle+Math.PI/7));
+    c.closePath();c.fill();
+  } else if(obj.type==='text'){
+    const lh=obj.lineHeight||1.38;
+    const fs=Math.max(1,obj.fontSize*sc);
+    const fstyle=(obj.italic?'italic ':'')+( obj.bold?'bold ':'');
+    c.font=`${fstyle}${fs}px "${obj.fontFamily||'Plus Jakarta Sans'}"`;
+    c.fillStyle=obj.color||'#000';c.textBaseline='top';c.textAlign=obj.align||'left';
+    const lines=(obj.text||'').split('\n');
+    const lineH=fs*lh;
+    let txx=x; if(obj.align==='center')txx=x+w/2; if(obj.align==='right')txx=x+w;
+    // typewriter effect
+    let visLines=lines, charLimit=null;
+    if(animState&&animState.charLimit!==undefined) charLimit=animState.charLimit;
+    let totalChars=0;
+    lines.forEach((line,li)=>{
+      const ty2=y+li*lineH;if(ty2>y+h+lineH)return;
+      let renderLine=line;
+      if(charLimit!==null){
+        if(totalChars>=charLimit){renderLine=''}
+        else if(totalChars+line.length>charLimit){renderLine=line.slice(0,charLimit-totalChars)}
+        totalChars+=line.length;
+      }
+      c.fillText(renderLine,txx,ty2,w);
+      if(obj.underline&&renderLine){
+        const tw=c.measureText(renderLine).width;
+        let ulx=txx;if(obj.align==='center')ulx=txx-tw/2;if(obj.align==='right')ulx=txx-tw;
+        c.beginPath();c.moveTo(ulx,ty2+lineH*.84);c.lineTo(ulx+Math.min(tw,w),ty2+lineH*.84);
+        c.strokeStyle=obj.color||'#000';c.lineWidth=Math.max(0.5,sc);c.shadow=0;c.stroke();
       }
     });
-
-  } else if (obj.type === 'image' && obj._img) {
-    try { c.drawImage(obj._img, x, y, w, h); } catch(e) {}
+  } else if(obj.type==='image'&&obj._img){
+    try{c.drawImage(obj._img,x,y,w,h)}catch(_){}
   }
-
-  // Selection handles
-  if (selected && scale === 1) {
-    c.globalAlpha = 1;
-    c.strokeStyle = '#6c63ff';
-    c.lineWidth = 2;
-    c.setLineDash([]);
-    c.strokeRect(x - 2, y - 2, w + 4, h + 4);
-    // Handles
-    const handles = getHandlePositions(obj);
-    handles.forEach(hp => {
-      c.fillStyle = '#fff';
-      c.fillRect(hp.x - HANDLE_SIZE/2, hp.y - HANDLE_SIZE/2, HANDLE_SIZE, HANDLE_SIZE);
-      c.strokeRect(hp.x - HANDLE_SIZE/2, hp.y - HANDLE_SIZE/2, HANDLE_SIZE, HANDLE_SIZE);
-    });
-    // Rotation handle
-    c.beginPath();
-    c.moveTo(x + w/2, y - 2);
-    c.lineTo(x + w/2, y - 20);
-    c.strokeStyle = '#6c63ff';
-    c.lineWidth = 1.5;
-    c.stroke();
-    c.beginPath();
-    c.arc(x + w/2, y - 24, 5, 0, Math.PI*2);
-    c.fillStyle = '#6c63ff';
-    c.fill();
+  // selection handles
+  if(selected){
+    c.globalAlpha=1;c.shadowColor='transparent';c.shadowBlur=0;
+    c.strokeStyle='#6c63ff';c.lineWidth=2;c.setLineDash([]);
+    c.strokeRect(x-3,y-3,w+6,h+6);
+    handles(obj).forEach(hp=>{
+      c.fillStyle='#fff';c.strokeStyle='#6c63ff';c.lineWidth=1.5;
+      c.fillRect(hp.x-HS/2,hp.y-HS/2,HS,HS);c.strokeRect(hp.x-HS/2,hp.y-HS/2,HS,HS)});
+    if(obj.type!=='arrow'&&obj.type!=='line'){
+      c.beginPath();c.moveTo(x+w/2,y-3);c.lineTo(x+w/2,y-22);
+      c.strokeStyle='#6c63ff';c.lineWidth=1.5;c.stroke();
+      c.beginPath();c.arc(x+w/2,y-26,5,0,Math.PI*2);c.fillStyle='#6c63ff';c.fill();
+    }
+    // anim badge on selected obj
+    const anim=obj.animation;
+    if(anim&&anim.type){
+      c.fillStyle='rgba(108,99,255,.85)';
+      c.beginPath();c.roundRect?c.roundRect(x,y-3,50,16,4):null;
+      c.fill();c.fillStyle='#fff';c.font=`bold 9px sans-serif`;c.textAlign='left';c.textBaseline='top';
+      c.fillText('✨ '+anim.type,x+3,y-1);
+    }
   }
-
   c.restore();
 }
 
-function getHandlePositions(obj) {
-  return [
-    { x: obj.x, y: obj.y, dir: 'nw' },
-    { x: obj.x + obj.w/2, y: obj.y, dir: 'n' },
-    { x: obj.x + obj.w, y: obj.y, dir: 'ne' },
-    { x: obj.x + obj.w, y: obj.y + obj.h/2, dir: 'e' },
-    { x: obj.x + obj.w, y: obj.y + obj.h, dir: 'se' },
-    { x: obj.x + obj.w/2, y: obj.y + obj.h, dir: 's' },
-    { x: obj.x, y: obj.y + obj.h, dir: 'sw' },
-    { x: obj.x, y: obj.y + obj.h/2, dir: 'w' },
+function handles(obj){
+  return[
+    {x:obj.x,y:obj.y,dir:'nw'},{x:obj.x+obj.w/2,y:obj.y,dir:'n'},
+    {x:obj.x+obj.w,y:obj.y,dir:'ne'},{x:obj.x+obj.w,y:obj.y+obj.h/2,dir:'e'},
+    {x:obj.x+obj.w,y:obj.y+obj.h,dir:'se'},{x:obj.x+obj.w/2,y:obj.y+obj.h,dir:'s'},
+    {x:obj.x,y:obj.y+obj.h,dir:'sw'},{x:obj.x,y:obj.y+obj.h/2,dir:'w'}
   ];
 }
 
-function redraw() {
-  const slide = slides[currentSlideIdx];
-  ctx.clearRect(0, 0, CANVAS_W, CANVAS_H);
-  renderSlideToCanvas(slide, canvas, 1);
-  slide.objects.forEach(obj => {
-    drawObject(ctx, obj, 1, obj.id === selectedId);
-  });
+function redraw(){
+  paintSlide(slides[curIdx],canvas);
+  if(selId){const obj=slides[curIdx].objects.find(o=>o.id===selId);if(obj)paintObj(ctx,obj,1,true)}
 }
 
-function loadSlideToCanvas() {
-  redraw();
-  updateStatus();
+// ══════════════════════════════════════════════
+// GRID
+// ══════════════════════════════════════════════
+function drawGrid(){
+  gridCtx.clearRect(0,0,CW,CH);
+  if(!showGrid)return;
+  const gs=parseInt(document.getElementById('grid-size').value)||20;
+  gridCtx.strokeStyle='#6c63ff';gridCtx.lineWidth=.5;
+  for(let x=0;x<CW;x+=gs){gridCtx.beginPath();gridCtx.moveTo(x,0);gridCtx.lineTo(x,CH);gridCtx.stroke()}
+  for(let y=0;y<CH;y+=gs){gridCtx.beginPath();gridCtx.moveTo(0,y);gridCtx.lineTo(CW,y);gridCtx.stroke()}
 }
+function toggleGrid(){showGrid=!showGrid;gridCvs.style.display=showGrid?'block':'none';drawGrid()}
+function toggleRuler(){showRuler=!showRuler;document.getElementById('ruler-h').style.display=showRuler?'block':'none';document.getElementById('ruler-v').style.display=showRuler?'block':'none'}
 
-// ═══════════════════════════════════════════════════════════
-// TOOLS & INTERACTION
-// ═══════════════════════════════════════════════════════════
-function setTool(t) {
-  tool = t;
-  canvas.style.cursor = t === 'select' ? 'default' : 'crosshair';
-  document.querySelectorAll('.rb-btn').forEach(b => b.classList.remove('active'));
-  const labels = { select:'Select', text:'Text', rect:'Rectangle', ellipse:'Ellipse', arrow:'Arrow' };
-  document.getElementById('tool-label').textContent = labels[t] || t;
-}
-
-function canvasCoords(e) {
-  const rect = canvas.getBoundingClientRect();
-  const scaleX = CANVAS_W / rect.width;
-  const scaleY = CANVAS_H / rect.height;
-  return {
-    x: (e.clientX - rect.left) * scaleX,
-    y: (e.clientY - rect.top) * scaleY
-  };
-}
-
-function snapVal(v) {
-  if (!document.getElementById('snap-grid').checked) return Math.round(v);
-  const gs = parseInt(document.getElementById('grid-size').value) || 20;
-  return Math.round(v / gs) * gs;
-}
-
-function hitTest(x, y) {
-  const slide = slides[currentSlideIdx];
-  for (let i = slide.objects.length - 1; i >= 0; i--) {
-    const o = slide.objects[i];
-    if (x >= o.x && x <= o.x + o.w && y >= o.y && y <= o.y + o.h) return o;
+// ══════════════════════════════════════════════
+// HIT TEST
+// ══════════════════════════════════════════════
+function hitTest(px,py){
+  const objs=slides[curIdx].objects;
+  for(let i=objs.length-1;i>=0;i--){
+    const o=objs[i];
+    if(px>=o.x&&px<=o.x+o.w&&py>=o.y&&py<=o.y+o.h)return o;
   }
   return null;
 }
-
-function hitHandle(x, y, obj) {
-  const handles = getHandlePositions(obj);
-  for (const h of handles) {
-    if (Math.abs(x - h.x) <= HANDLE_SIZE && Math.abs(y - h.y) <= HANDLE_SIZE) return h.dir;
+function hitHandle(px,py,obj){
+  for(const h of handles(obj)){if(Math.abs(px-h.x)<=HS+2&&Math.abs(py-h.y)<=HS+2)return h.dir}
+  if(obj.type!=='arrow'&&obj.type!=='line'){
+    const rx=obj.x+obj.w/2,ry=obj.y-26;
+    if(Math.hypot(px-rx,py-ry)<=8)return 'rotate';
   }
-  // Rotation handle
-  if (Math.abs(x - (obj.x + obj.w/2)) <= 7 && Math.abs(y - (obj.y - 24)) <= 7) return 'rotate';
   return null;
 }
+function canvasXY(e){
+  const r=canvas.getBoundingClientRect();
+  return{x:(e.clientX-r.left)*(CW/r.width),y:(e.clientY-r.top)*(CH/r.height)};
+}
 
-canvas.addEventListener('mousedown', (e) => {
-  const pos = canvasCoords(e);
-  const slide = slides[currentSlideIdx];
-
-  if (e.button === 2) {
-    // Right click
-    const obj = hitTest(pos.x, pos.y);
-    if (obj) { selectedId = obj.id; redraw(); showCtxMenu(e); }
-    return;
-  }
-
-  if (tool === 'select') {
-    // Check resize handle first
-    if (selectedId) {
-      const obj = slide.objects.find(o => o.id === selectedId);
-      if (obj) {
-        const h = hitHandle(pos.x, pos.y, obj);
-        if (h) {
-          isResizing = true;
-          resizeHandle = h;
-          saveHistory();
-          return;
-        }
-      }
-    }
-    // Check hit
-    const obj = hitTest(pos.x, pos.y);
-    if (obj) {
-      selectedId = obj.id;
-      isDragging = true;
-      dragOffset = { x: pos.x - obj.x, y: pos.y - obj.y };
-      saveHistory();
-    } else {
-      selectedId = null;
-      textEditingId = null;
-    }
-    redraw();
-    updatePropPanel();
-
-  } else if (tool === 'text') {
-    drawStart = pos;
-    isDrawing = true;
-  } else {
-    drawStart = pos;
-    isDrawing = true;
-    saveHistory();
-  }
+// ══════════════════════════════════════════════
+// MOUSE EVENTS
+// ══════════════════════════════════════════════
+canvas.addEventListener('contextmenu',e=>e.preventDefault());
+canvas.addEventListener('mousedown',e=>{
+  if(e.button===2){const pos=canvasXY(e);const obj=hitTest(pos.x,pos.y);if(obj){selId=obj.id;redraw()}showCtxMenu(e);return}
+  if(e.button!==0)return;
+  const pos=canvasXY(e);
+  if(tool==='select'){
+    if(selId){const obj=slides[curIdx].objects.find(o=>o.id===selId);if(obj){const dir=hitHandle(pos.x,pos.y,obj);if(dir){isResizing=true;resizeDir=dir;resizeSnap={x:obj.x,y:obj.y,w:obj.w,h:obj.h};drawStart=pos;saveHistory();return}}}
+    const obj=hitTest(pos.x,pos.y);
+    if(obj){if(selId!==obj.id)saveHistory();selId=obj.id;isDragging=true;dragOff={x:pos.x-obj.x,y:pos.y-obj.y}}
+    else selId=null;
+    redraw();updatePropPanel();
+  } else {saveHistory();drawStart=pos;isDrawing=true}
 });
-
-canvas.addEventListener('mousemove', (e) => {
-  const pos = canvasCoords(e);
-  const slide = slides[currentSlideIdx];
-  document.getElementById('coords-display').textContent = `x: ${Math.round(pos.x)}, y: ${Math.round(pos.y)}`;
-
-  if (isDragging && selectedId) {
-    const obj = slide.objects.find(o => o.id === selectedId);
-    if (obj) {
-      obj.x = snapVal(pos.x - dragOffset.x);
-      obj.y = snapVal(pos.y - dragOffset.y);
-      redraw(); updatePropPanel();
+canvas.addEventListener('mousemove',e=>{
+  const pos=canvasXY(e);
+  document.getElementById('coords-display').textContent=`x:${Math.round(pos.x)}, y:${Math.round(pos.y)}`;
+  if(isDragging&&selId){const obj=slides[curIdx].objects.find(o=>o.id===selId);if(obj){obj.x=snapVal(pos.x-dragOff.x);obj.y=snapVal(pos.y-dragOff.y);redraw();updatePropPanel()}}
+  else if(isResizing&&selId&&drawStart){
+    const obj=slides[curIdx].objects.find(o=>o.id===selId);
+    if(obj){
+      const dx=pos.x-drawStart.x,dy=pos.y-drawStart.y;
+      const{x:ox,y:oy,w:ow,h:oh}=resizeSnap;
+      if(resizeDir==='se'){obj.w=Math.max(20,snapVal(ow+dx));obj.h=Math.max(20,snapVal(oh+dy))}
+      else if(resizeDir==='e'){obj.w=Math.max(20,snapVal(ow+dx))}
+      else if(resizeDir==='s'){obj.h=Math.max(20,snapVal(oh+dy))}
+      else if(resizeDir==='nw'){obj.x=snapVal(ox+dx);obj.y=snapVal(oy+dy);obj.w=Math.max(20,ow-(obj.x-ox));obj.h=Math.max(20,oh-(obj.y-oy))}
+      else if(resizeDir==='n'){obj.y=snapVal(oy+dy);obj.h=Math.max(20,oh-(obj.y-oy))}
+      else if(resizeDir==='ne'){obj.y=snapVal(oy+dy);obj.h=Math.max(20,oh-(obj.y-oy));obj.w=Math.max(20,snapVal(ow+dx))}
+      else if(resizeDir==='sw'){obj.x=snapVal(ox+dx);obj.w=Math.max(20,ow-(obj.x-ox));obj.h=Math.max(20,snapVal(oh+dy))}
+      else if(resizeDir==='w'){obj.x=snapVal(ox+dx);obj.w=Math.max(20,ow-(obj.x-ox))}
+      else if(resizeDir==='rotate'){const cx=obj.x+obj.w/2,cy=obj.y+obj.h/2;obj.rotation=Math.round(Math.atan2(pos.y-cy,pos.x-cx)*180/Math.PI+90)}
+      redraw();updatePropPanel();
     }
-  } else if (isResizing && selectedId) {
-    const obj = slide.objects.find(o => o.id === selectedId);
-    if (obj) {
-      const sx = snapVal(pos.x), sy = snapVal(pos.y);
-      if (resizeHandle === 'se') { obj.w = Math.max(20, sx - obj.x); obj.h = Math.max(20, sy - obj.y); }
-      else if (resizeHandle === 'e') { obj.w = Math.max(20, sx - obj.x); }
-      else if (resizeHandle === 's') { obj.h = Math.max(20, sy - obj.y); }
-      else if (resizeHandle === 'nw') { const ex = obj.x + obj.w, ey = obj.y + obj.h; obj.x = Math.min(sx, ex-20); obj.y = Math.min(sy, ey-20); obj.w = ex - obj.x; obj.h = ey - obj.y; }
-      else if (resizeHandle === 'n') { const ey = obj.y + obj.h; obj.y = Math.min(sy, ey-20); obj.h = ey - obj.y; }
-      else if (resizeHandle === 'ne') { const ey = obj.y + obj.h; obj.y = Math.min(sy, ey-20); obj.h = ey - obj.y; obj.w = Math.max(20, sx - obj.x); }
-      else if (resizeHandle === 'sw') { const ex = obj.x + obj.w; obj.x = Math.min(sx, ex-20); obj.w = ex - obj.x; obj.h = Math.max(20, sy - obj.y); }
-      else if (resizeHandle === 'w') { const ex = obj.x + obj.w; obj.x = Math.min(sx, ex-20); obj.w = ex - obj.x; }
-      else if (resizeHandle === 'rotate') {
-        const cx = obj.x + obj.w/2, cy = obj.y + obj.h/2;
-        obj.rotation = Math.round(Math.atan2(pos.y - cy, pos.x - cx) * 180 / Math.PI + 90);
-      }
-      redraw(); updatePropPanel();
-    }
-  } else if (isDrawing && drawStart) {
+  } else if(isDrawing&&drawStart){
     redraw();
-    const dx = pos.x - drawStart.x, dy = pos.y - drawStart.y;
-    ctx.save();
-    ctx.strokeStyle = document.getElementById('stroke-color').value;
-    ctx.fillStyle = document.getElementById('fill-color').value;
-    ctx.lineWidth = parseInt(document.getElementById('stroke-width').value) || 2;
-    if (tool === 'rect') {
-      ctx.beginPath();
-      ctx.rect(drawStart.x, drawStart.y, dx, dy);
-      ctx.fill(); ctx.stroke();
-    } else if (tool === 'ellipse') {
-      ctx.beginPath();
-      ctx.ellipse(drawStart.x + dx/2, drawStart.y + dy/2, Math.abs(dx/2), Math.abs(dy/2), 0, 0, Math.PI*2);
-      ctx.fill(); ctx.stroke();
-    } else if (tool === 'arrow') {
-      ctx.beginPath();
-      ctx.moveTo(drawStart.x, drawStart.y);
-      ctx.lineTo(pos.x, pos.y);
-      ctx.stroke();
+    const dx=pos.x-drawStart.x,dy=pos.y-drawStart.y;
+    ctx.save();ctx.strokeStyle=document.getElementById('stroke-color').value;ctx.fillStyle=document.getElementById('fill-color').value;ctx.lineWidth=parseInt(document.getElementById('stroke-width').value)||2;ctx.setLineDash([]);
+    if(tool==='rect'){ctx.beginPath();ctx.rect(drawStart.x,drawStart.y,dx,dy);ctx.fill();ctx.stroke()}
+    else if(tool==='ellipse'){ctx.beginPath();ctx.ellipse(drawStart.x+dx/2,drawStart.y+dy/2,Math.abs(dx/2),Math.abs(dy/2),0,0,Math.PI*2);ctx.fill();ctx.stroke()}
+    else if(tool==='line'||tool==='arrow'){
+      ctx.beginPath();ctx.moveTo(drawStart.x,drawStart.y);ctx.lineTo(pos.x,pos.y);ctx.stroke();
+      if(tool==='arrow'){const a=Math.atan2(pos.y-drawStart.y,pos.x-drawStart.x),hs=14;ctx.fillStyle=ctx.strokeStyle;ctx.beginPath();ctx.moveTo(pos.x,pos.y);ctx.lineTo(pos.x-hs*Math.cos(a-Math.PI/7),pos.y-hs*Math.sin(a-Math.PI/7));ctx.lineTo(pos.x-hs*Math.cos(a+Math.PI/7),pos.y-hs*Math.sin(a+Math.PI/7));ctx.closePath();ctx.fill()}
     }
     ctx.restore();
   }
 });
-
-canvas.addEventListener('mouseup', (e) => {
-  const pos = canvasCoords(e);
-  const slide = slides[currentSlideIdx];
-
-  if (isDrawing && drawStart) {
-    const x = Math.min(drawStart.x, pos.x);
-    const y = Math.min(drawStart.y, pos.y);
-    const w = Math.abs(pos.x - drawStart.x);
-    const h = Math.abs(pos.y - drawStart.y);
-
-    if (tool === 'text') {
-      // Show prompt or inline
-      const newObj = {
-        id: genId(), type: 'text',
-        x: snapVal(drawStart.x), y: snapVal(drawStart.y),
-        w: w < 50 ? 300 : w, h: h < 30 ? 60 : h,
-        text: 'Text', fontSize: parseInt(document.getElementById('font-size').value),
-        fontFamily: document.getElementById('font-family').value,
-        color: document.getElementById('text-color').value,
-        bold: false, italic: false, underline: false, align: 'left',
-        fill: 'transparent', stroke: 'transparent', strokeWidth: 0,
-        opacity: 1, rotation: 0
-      };
-      slide.objects.push(newObj);
-      selectedId = newObj.id;
-
-    } else if ((tool === 'rect' || tool === 'ellipse') && (w > 5 || h > 5)) {
-      const newObj = {
-        id: genId(), type: tool,
-        x: snapVal(x), y: snapVal(y), w: Math.max(20, w), h: Math.max(20, h),
-        fill: document.getElementById('fill-color').value,
-        stroke: document.getElementById('stroke-color').value,
-        strokeWidth: parseInt(document.getElementById('stroke-width').value) || 2,
-        opacity: parseInt(document.getElementById('opacity-slider').value) / 100,
-        rotation: 0
-      };
-      slide.objects.push(newObj);
-      selectedId = newObj.id;
-
-    } else if (tool === 'arrow' && (w > 5 || h > 5)) {
-      const newObj = {
-        id: genId(), type: 'arrow',
-        x: snapVal(Math.min(drawStart.x, pos.x)), y: snapVal(Math.min(drawStart.y, pos.y)),
-        w: Math.max(20, w), h: Math.max(20, h),
-        fill: document.getElementById('fill-color').value,
-        stroke: document.getElementById('stroke-color').value,
-        strokeWidth: parseInt(document.getElementById('stroke-width').value) || 2,
-        opacity: 1, rotation: 0
-      };
-      slide.objects.push(newObj);
-      selectedId = newObj.id;
+canvas.addEventListener('mouseup',e=>{
+  if(e.button!==0)return;
+  const pos=canvasXY(e);
+  if(isDrawing&&drawStart){
+    const slide=slides[curIdx];
+    const x=Math.min(drawStart.x,pos.x),y=Math.min(drawStart.y,pos.y);
+    const w=Math.abs(pos.x-drawStart.x),h=Math.abs(pos.y-drawStart.y);
+    const baseObj={id:genId(),fill:document.getElementById('fill-color').value,stroke:document.getElementById('stroke-color').value,strokeWidth:parseInt(document.getElementById('stroke-width').value)||2,cornerRadius:parseInt(document.getElementById('corner-radius').value)||0,shadowBlur:parseInt(document.getElementById('shadow-blur').value)||0,shadowColor:document.getElementById('shadow-color').value,opacity:parseInt(document.getElementById('opacity-slider').value)/100,rotation:0,animation:null};
+    if(tool==='text'){
+      const obj={...baseObj,type:'text',x:snapVal(drawStart.x),y:snapVal(drawStart.y),w:w<40?280:w,h:h<20?60:h,text:'Text',fontSize:parseInt(document.getElementById('font-size').value)||24,fontFamily:document.getElementById('font-family').value||'Plus Jakarta Sans',color:document.getElementById('text-color').value||'#000000',bold:false,italic:false,underline:false,align:'left',lineHeight:1.38};
+      slide.objects.push(obj);selId=obj.id;
+    } else if((tool==='rect'||tool==='ellipse'||tool==='triangle'||tool==='star')&&(w>4||h>4)){
+      const obj={...baseObj,type:tool,x:snapVal(x),y:snapVal(y),w:Math.max(20,w),h:Math.max(20,h)};
+      slide.objects.push(obj);selId=obj.id;
+    } else if(tool==='line'&&(w>4||h>4)){
+      const obj={...baseObj,type:'line',x:snapVal(x),y:snapVal(y),w:Math.max(10,w),h:Math.max(2,h)};
+      slide.objects.push(obj);selId=obj.id;
+    } else if(tool==='arrow'&&Math.hypot(pos.x-drawStart.x,pos.y-drawStart.y)>10){
+      const obj={...baseObj,type:'arrow',x:snapVal(x),y:snapVal(y),w:Math.max(20,w),h:Math.max(20,h),x1:drawStart.x,y1:drawStart.y,x2:pos.x,y2:pos.y};
+      slide.objects.push(obj);selId=obj.id;
     }
-    tool = 'select'; canvas.style.cursor = 'default';
-    document.getElementById('tool-label').textContent = 'Select';
+    setTool('select');
   }
-
-  isDragging = false; isResizing = false; isDrawing = false; drawStart = null;
-  redraw(); renderSlideList(); updatePropPanel(); updateStatus();
+  isDragging=false;isResizing=false;isDrawing=false;drawStart=null;
+  redraw();renderSlideList();updatePropPanel();updateStatus();
+});
+canvas.addEventListener('dblclick',e=>{
+  const pos=canvasXY(e);const obj=hitTest(pos.x,pos.y);
+  if(obj&&obj.type==='text'){selId=obj.id;updatePropPanel();document.getElementById('text-edit').focus();document.getElementById('text-edit').select()}
 });
 
-canvas.addEventListener('dblclick', (e) => {
-  const pos = canvasCoords(e);
-  const obj = hitTest(pos.x, pos.y);
-  if (obj && obj.type === 'text') {
-    textEditingId = obj.id;
-    selectedId = obj.id;
-    updatePropPanel();
-    document.getElementById('text-edit').focus();
-    document.getElementById('text-edit').select();
-  }
-});
+// ══════════════════════════════════════════════
+// TOOL
+// ══════════════════════════════════════════════
+const TOOL_LABELS={select:'Select',text:'Text',rect:'Rectangle',ellipse:'Ellipse',triangle:'Triangle',star:'Star',line:'Line',arrow:'Arrow'};
+function setTool(t){
+  tool=t;canvas.style.cursor=t==='select'?'default':'crosshair';
+  document.getElementById('tool-label').textContent=TOOL_LABELS[t]||t;
+  ['select','text','rect','ellipse','line','arrow'].forEach(k=>{const b=document.getElementById('tb-'+k);if(b)b.classList.toggle('active',k===t)});
+}
 
-canvas.addEventListener('contextmenu', (e) => e.preventDefault());
-
-// ═══════════════════════════════════════════════════════════
-// PROPERTIES PANEL
-// ═══════════════════════════════════════════════════════════
-function updatePropPanel() {
-  const slide = slides[currentSlideIdx];
-  const obj = slide.objects.find(o => o.id === selectedId);
-  const objSection = document.getElementById('obj-props');
-  const textSection = document.getElementById('text-props');
-  const objCount = document.getElementById('obj-count');
-  objCount.textContent = `${slide.objects.length} object${slide.objects.length !== 1 ? 's' : ''}`;
-
-  if (obj) {
-    objSection.style.display = '';
-    document.getElementById('prop-x').value = Math.round(obj.x);
-    document.getElementById('prop-y').value = Math.round(obj.y);
-    document.getElementById('prop-w').value = Math.round(obj.w);
-    document.getElementById('prop-h').value = Math.round(obj.h);
-    document.getElementById('prop-rot').value = obj.rotation || 0;
-    document.getElementById('prop-opacity').value = Math.round((obj.opacity ?? 1) * 100);
-
-    if (obj.type === 'text') {
-      textSection.style.display = '';
-      document.getElementById('text-edit').value = obj.text || '';
-      document.getElementById('font-size').value = obj.fontSize || 24;
-      document.getElementById('font-family').value = obj.fontFamily || 'Plus Jakarta Sans';
-      document.getElementById('text-color').value = obj.color || '#000000';
-      document.getElementById('btn-bold').classList.toggle('active', !!obj.bold);
-      document.getElementById('btn-italic').classList.toggle('active', !!obj.italic);
-      document.getElementById('btn-underline').classList.toggle('active', !!obj.underline);
-    } else {
-      textSection.style.display = 'none';
-      if (obj.fill && obj.fill !== 'transparent') document.getElementById('fill-color').value = obj.fill;
-      if (obj.stroke && obj.stroke !== 'transparent') document.getElementById('stroke-color').value = obj.stroke;
-      document.getElementById('stroke-width').value = obj.strokeWidth || 2;
-    }
+// ══════════════════════════════════════════════
+// PROP PANEL
+// ══════════════════════════════════════════════
+function updatePropPanel(){
+  const slide=slides[curIdx];
+  document.getElementById('obj-count').textContent=slide.objects.length+' object'+(slide.objects.length!==1?'s':'');
+  const obj=slide.objects.find(o=>o.id===selId);
+  const objSec=document.getElementById('obj-props');
+  const textSec=document.getElementById('text-props');
+  const animSec=document.getElementById('anim-prop-section');
+  if(!obj){objSec.style.display='none';textSec.style.display='none';animSec.style.display='none';return}
+  objSec.style.display='';
+  document.getElementById('prop-x').value=Math.round(obj.x);
+  document.getElementById('prop-y').value=Math.round(obj.y);
+  document.getElementById('prop-w').value=Math.round(obj.w);
+  document.getElementById('prop-h').value=Math.round(obj.h);
+  document.getElementById('prop-rot').value=obj.rotation||0;
+  document.getElementById('prop-opacity').value=Math.round((obj.opacity??1)*100);
+  // animation section
+  animSec.style.display='';
+  const anim=obj.animation;
+  document.getElementById('anim-quick-info').textContent=anim&&anim.type?`✨ ${anim.type} · ${anim.duration||600}ms · ${anim.easing||'ease'}`:'No animation set';
+  if(obj.type==='text'){
+    textSec.style.display='';
+    document.getElementById('text-edit').value=obj.text||'';
+    document.getElementById('font-size').value=obj.fontSize||24;
+    document.getElementById('font-family').value=obj.fontFamily||'Plus Jakarta Sans';
+    document.getElementById('text-color').value=obj.color||'#000000';
+    document.getElementById('prop-lineheight').value=obj.lineHeight||1.38;
+    document.getElementById('btn-bold').classList.toggle('active',!!obj.bold);
+    document.getElementById('btn-italic').classList.toggle('active',!!obj.italic);
+    document.getElementById('btn-underline').classList.toggle('active',!!obj.underline);
   } else {
-    objSection.style.display = 'none';
-    textSection.style.display = 'none';
+    textSec.style.display='none';
+    if(obj.fill&&obj.fill!=='transparent')document.getElementById('fill-color').value=obj.fill;
+    if(obj.stroke&&obj.stroke!=='transparent')document.getElementById('stroke-color').value=obj.stroke;
+    if(obj.strokeWidth!==undefined)document.getElementById('stroke-width').value=obj.strokeWidth;
+    if(obj.cornerRadius!==undefined)document.getElementById('corner-radius').value=obj.cornerRadius;
+    if(obj.shadowBlur!==undefined)document.getElementById('shadow-blur').value=obj.shadowBlur;
   }
 }
-
-function updateObjProp() {
-  const slide = slides[currentSlideIdx];
-  const obj = slide.objects.find(o => o.id === selectedId);
-  if (!obj) return;
-  obj.x = parseFloat(document.getElementById('prop-x').value) || 0;
-  obj.y = parseFloat(document.getElementById('prop-y').value) || 0;
-  obj.w = parseFloat(document.getElementById('prop-w').value) || 100;
-  obj.h = parseFloat(document.getElementById('prop-h').value) || 50;
-  obj.rotation = parseFloat(document.getElementById('prop-rot').value) || 0;
-  obj.opacity = (parseFloat(document.getElementById('prop-opacity').value) || 100) / 100;
-  redraw(); renderSlideList();
+function updateObjProp(key,val){
+  const obj=slides[curIdx].objects.find(o=>o.id===selId);if(!obj)return;
+  const n=parseFloat(val);if(isNaN(n))return;
+  if(key==='x')obj.x=n;else if(key==='y')obj.y=n;else if(key==='w')obj.w=Math.max(5,n);
+  else if(key==='h')obj.h=Math.max(5,n);else if(key==='rot')obj.rotation=n;
+  else if(key==='opacity')obj.opacity=clamp(n,0,100)/100;
+  else if(key==='lineHeight')obj.lineHeight=clamp(n,0.5,5);
+  redraw();renderSlideList();
 }
-
-function updateTextContent() {
-  const slide = slides[currentSlideIdx];
-  const obj = slide.objects.find(o => o.id === selectedId);
-  if (obj && obj.type === 'text') {
-    obj.text = document.getElementById('text-edit').value;
-    redraw(); renderSlideList();
-  }
+function updateTextContent(){const obj=slides[curIdx].objects.find(o=>o.id===selId);if(obj&&obj.type==='text'){obj.text=document.getElementById('text-edit').value;redraw();renderSlideList()}}
+function applyTextProp(){const obj=slides[curIdx].objects.find(o=>o.id===selId);if(obj&&obj.type==='text'){obj.fontSize=Math.max(1,parseInt(document.getElementById('font-size').value)||24);obj.fontFamily=document.getElementById('font-family').value;obj.color=document.getElementById('text-color').value;redraw();renderSlideList()}}
+function toggleTextStyle(style){const obj=slides[curIdx].objects.find(o=>o.id===selId);if(obj&&obj.type==='text'){obj[style]=!obj[style];document.getElementById('btn-'+style).classList.toggle('active',obj[style]);redraw();renderSlideList()}}
+function setTextAlign(align){const obj=slides[curIdx].objects.find(o=>o.id===selId);if(obj&&obj.type==='text'){obj.align=align;redraw();renderSlideList()}}
+function applyShapeProp(){
+  const obj=slides[curIdx].objects.find(o=>o.id===selId);if(!obj||obj.type==='text')return;
+  obj.fill=document.getElementById('fill-color').value;
+  obj.stroke=document.getElementById('stroke-color').value;
+  obj.strokeWidth=parseInt(document.getElementById('stroke-width').value)||0;
+  obj.cornerRadius=parseInt(document.getElementById('corner-radius').value)||0;
+  obj.shadowBlur=parseInt(document.getElementById('shadow-blur').value)||0;
+  obj.shadowColor=document.getElementById('shadow-color').value;
+  redraw();renderSlideList();
 }
+function applyOpacity(val){document.getElementById('opacity-val').textContent=val+'%';const obj=slides[curIdx].objects.find(o=>o.id===selId);if(obj){obj.opacity=val/100;redraw();renderSlideList()}}
+function changeSlideBackground(v){slides[curIdx].bg=v;redraw();renderSlideList()}
+function changeSlideBackground2(v){slides[curIdx].bg2=v;redraw();renderSlideList()}
+function setBgStyle(s){slides[curIdx].bgStyle=s;['solid','gradient','pattern'].forEach(k=>document.getElementById('bg-btn-'+k).classList.toggle('sel',k===s));redraw();renderSlideList()}
+function applySlideTransition(){const s=slides[curIdx];s.transition=document.getElementById('slide-transition').value;s.transitionDur=parseInt(document.getElementById('transition-dur').value)||600;s.autoDelay=parseInt(document.getElementById('slide-delay').value)||0;document.getElementById('slide-trans-badge').textContent=s.transition&&s.transition!=='none'?s.transition:'None'}
 
-function applyTextProp() {
-  const slide = slides[currentSlideIdx];
-  const obj = slide.objects.find(o => o.id === selectedId);
-  if (obj && obj.type === 'text') {
-    obj.fontSize = parseInt(document.getElementById('font-size').value) || 24;
-    obj.fontFamily = document.getElementById('font-family').value;
-    obj.color = document.getElementById('text-color').value;
-    redraw(); renderSlideList();
-  }
-}
+// ══════════════════════════════════════════════
+// OBJECT ACTIONS
+// ══════════════════════════════════════════════
+function deleteSelected(){if(!selId)return;saveHistory();slides[curIdx].objects=slides[curIdx].objects.filter(o=>o.id!==selId);selId=null;redraw();renderSlideList();updatePropPanel();updateStatus()}
+function duplicateSelected(){if(!selId)return;saveHistory();const obj=slides[curIdx].objects.find(o=>o.id===selId);if(!obj)return;const clone=JSON.parse(JSON.stringify(obj,(k,v)=>k==='_img'?undefined:v));clone.id=genId();clone.x+=24;clone.y+=24;if(obj._img)clone._img=obj._img;slides[curIdx].objects.push(clone);selId=clone.id;redraw();renderSlideList();updatePropPanel()}
+function clearSlide(){if(!confirm('Clear all objects on this slide?'))return;saveHistory();slides[curIdx].objects=[];selId=null;redraw();renderSlideList();updatePropPanel();updateStatus()}
+function bringForward(){if(!selId)return;const objs=slides[curIdx].objects;const i=objs.findIndex(o=>o.id===selId);if(i<objs.length-1)[objs[i],objs[i+1]]=[objs[i+1],objs[i]];redraw()}
+function sendBackward(){if(!selId)return;const objs=slides[curIdx].objects;const i=objs.findIndex(o=>o.id===selId);if(i>0)[objs[i],objs[i-1]]=[objs[i-1],objs[i]];redraw()}
+function bringToFront(){if(!selId)return;const objs=slides[curIdx].objects;const i=objs.findIndex(o=>o.id===selId);if(i>=0)objs.push(objs.splice(i,1)[0]);redraw()}
+function sendToBack(){if(!selId)return;const objs=slides[curIdx].objects;const i=objs.findIndex(o=>o.id===selId);if(i>0)objs.unshift(objs.splice(i,1)[0]);redraw()}
+function insertTextBox(){setTool('text')}
+function insertShape(type){setTool(type)}
+function insertArrow(){setTool('arrow')}
 
-function toggleTextStyle(style) {
-  const slide = slides[currentSlideIdx];
-  const obj = slide.objects.find(o => o.id === selectedId);
-  if (obj && obj.type === 'text') {
-    obj[style] = !obj[style];
-    document.getElementById('btn-' + style).classList.toggle('active', obj[style]);
-    redraw(); renderSlideList();
-  }
-}
-
-function setTextAlign(align) {
-  const slide = slides[currentSlideIdx];
-  const obj = slide.objects.find(o => o.id === selectedId);
-  if (obj && obj.type === 'text') { obj.align = align; redraw(); renderSlideList(); }
-}
-
-function applyShapeProp() {
-  const slide = slides[currentSlideIdx];
-  const obj = slide.objects.find(o => o.id === selectedId);
-  if (obj && obj.type !== 'text') {
-    obj.fill = document.getElementById('fill-color').value;
-    obj.stroke = document.getElementById('stroke-color').value;
-    obj.strokeWidth = parseInt(document.getElementById('stroke-width').value) || 2;
-    redraw(); renderSlideList();
-  }
-}
-
-function applyOpacity(val) {
-  const slide = slides[currentSlideIdx];
-  const obj = slide.objects.find(o => o.id === selectedId);
-  if (obj) { obj.opacity = val / 100; redraw(); renderSlideList(); }
-}
-
-function changeSlideBackground(val) {
-  slides[currentSlideIdx].bg = val;
-  redraw(); renderSlideList();
-}
-
-function changeSlideBackground2(val) {
-  slides[currentSlideIdx].bg2 = val;
-  if (slides[currentSlideIdx].bgStyle === 'gradient') { redraw(); renderSlideList(); }
-}
-
-function setBgStyle(style) {
-  slides[currentSlideIdx].bgStyle = style;
-  bgStyle = style;
-  redraw(); renderSlideList();
-}
-
-// ═══════════════════════════════════════════════════════════
-// ACTIONS
-// ═══════════════════════════════════════════════════════════
-function deleteSelected() {
-  if (!selectedId) return;
-  saveHistory();
-  const slide = slides[currentSlideIdx];
-  slide.objects = slide.objects.filter(o => o.id !== selectedId);
-  selectedId = null;
-  redraw(); renderSlideList(); updatePropPanel(); updateStatus();
-}
-
-function duplicateSelected() {
-  if (!selectedId) return;
-  saveHistory();
-  const slide = slides[currentSlideIdx];
-  const obj = slide.objects.find(o => o.id === selectedId);
-  if (!obj) return;
-  const clone = JSON.parse(JSON.stringify(obj));
-  clone.id = genId();
-  clone.x += 20; clone.y += 20;
-  if (obj._img) clone._img = obj._img;
-  slide.objects.push(clone);
-  selectedId = clone.id;
-  redraw(); renderSlideList(); updatePropPanel();
-}
-
-function clearSlide() {
-  if (!confirm('Clear all objects on this slide?')) return;
-  saveHistory();
-  slides[currentSlideIdx].objects = [];
-  selectedId = null;
-  redraw(); renderSlideList(); updatePropPanel(); updateStatus();
-}
-
-function bringForward() {
-  if (!selectedId) return;
-  saveHistory();
-  const objs = slides[currentSlideIdx].objects;
-  const idx = objs.findIndex(o => o.id === selectedId);
-  if (idx < objs.length - 1) { [objs[idx], objs[idx+1]] = [objs[idx+1], objs[idx]]; }
-  redraw();
-}
-
-function sendBackward() {
-  if (!selectedId) return;
-  saveHistory();
-  const objs = slides[currentSlideIdx].objects;
-  const idx = objs.findIndex(o => o.id === selectedId);
-  if (idx > 0) { [objs[idx], objs[idx-1]] = [objs[idx-1], objs[idx]]; }
-  redraw();
-}
-
-function bringToFront() {
-  if (!selectedId) return;
-  saveHistory();
-  const objs = slides[currentSlideIdx].objects;
-  const idx = objs.findIndex(o => o.id === selectedId);
-  if (idx >= 0) { objs.push(objs.splice(idx, 1)[0]); }
-  redraw();
-}
-
-function sendToBack() {
-  if (!selectedId) return;
-  saveHistory();
-  const objs = slides[currentSlideIdx].objects;
-  const idx = objs.findIndex(o => o.id === selectedId);
-  if (idx > 0) { objs.unshift(objs.splice(idx, 1)[0]); }
-  redraw();
-}
-
-// ═══════════════════════════════════════════════════════════
+// ══════════════════════════════════════════════
 // HISTORY
-// ═══════════════════════════════════════════════════════════
-function saveHistory() {
-  const state = JSON.stringify(slides.map(s => ({ ...s, objects: s.objects.map(o => { const c = {...o}; delete c._img; return c; }) })));
-  history = history.slice(0, historyIdx + 1);
-  history.push(state);
-  historyIdx = history.length - 1;
-  if (history.length > 50) { history.shift(); historyIdx--; }
+// ══════════════════════════════════════════════
+function saveHistory(){
+  const snap=JSON.stringify(slides,(k,v)=>k==='_img'?undefined:v);
+  history=history.slice(0,historyIdx+1);history.push(snap);historyIdx=history.length-1;
+  if(history.length>60){history.shift();historyIdx--}
 }
-
-function undo() {
-  if (historyIdx <= 0) return;
-  historyIdx--;
-  restoreHistory();
+function restoreHistory(){
+  const imgCache={};slides.forEach(s=>s.objects.forEach(o=>{if(o._img)imgCache[o.id]=o._img}));
+  slides=JSON.parse(history[historyIdx]);
+  slides.forEach(s=>s.objects.forEach(o=>{if(imgCache[o.id])o._img=imgCache[o.id]}));
+  if(curIdx>=slides.length)curIdx=slides.length-1;selId=null;
+  renderSlideList();redraw();updatePropPanel();updateStatus();syncSlideUI();
 }
+function undo(){if(historyIdx>0){historyIdx--;restoreHistory()}}
+function redo(){if(historyIdx<history.length-1){historyIdx++;restoreHistory()}}
 
-function redo() {
-  if (historyIdx >= history.length - 1) return;
-  historyIdx++;
-  restoreHistory();
-}
-
-function restoreHistory() {
-  const state = JSON.parse(history[historyIdx]);
-  const imgCache = {};
-  slides.forEach(s => s.objects.forEach(o => { if (o._img) imgCache[o.id] = o._img; }));
-  slides = state;
-  slides.forEach(s => s.objects.forEach(o => { if (imgCache[o.id]) o._img = imgCache[o.id]; }));
-  if (currentSlideIdx >= slides.length) currentSlideIdx = slides.length - 1;
-  redraw(); renderSlideList(); updatePropPanel(); updateStatus();
-}
-
-// ═══════════════════════════════════════════════════════════
+// ══════════════════════════════════════════════
 // ZOOM
-// ═══════════════════════════════════════════════════════════
-function changeZoom(delta) {
-  zoom = Math.max(0.2, Math.min(2, zoom + delta / 100));
-  applyZoom();
+// ══════════════════════════════════════════════
+function changeZoom(d){zoom=clamp(zoom+d,0.15,3);applyZoom()}
+function setZoom(v){zoom=v;applyZoom()}
+function resetZoom(){const a=document.getElementById('canvas-area');zoom=Math.min((a.clientWidth-48)/CW,(a.clientHeight-48)/CH,1);applyZoom()}
+function applyZoom(){document.getElementById('zoom-val').textContent=Math.round(zoom*100)+'%';document.getElementById('canvas-wrapper').style.transform='scale('+zoom+')'}
+
+// ══════════════════════════════════════════════
+// IMAGE
+// ══════════════════════════════════════════════
+function insertImage(){document.getElementById('image-input').click()}
+function handleImageFile(e){
+  const file=e.target.files[0];if(!file)return;
+  const reader=new FileReader();
+  reader.onload=ev=>{const img=new Image();img.onload=()=>{saveHistory();const maxW=Math.min(img.width,640);const ratio=img.height/img.width;const obj={id:genId(),type:'image',x:80,y:80,w:maxW,h:Math.round(maxW*ratio),opacity:1,rotation:0,fill:'transparent',stroke:'transparent',strokeWidth:0,shadowBlur:0,animation:null,_img:img,_src:ev.target.result};slides[curIdx].objects.push(obj);selId=obj.id;redraw();renderSlideList();updatePropPanel()};img.src=ev.target.result};
+  reader.readAsDataURL(file);e.target.value='';
 }
 
-function resetZoom() {
-  const area = document.getElementById('canvas-area');
-  const ratioW = (area.clientWidth - 40) / CANVAS_W;
-  const ratioH = (area.clientHeight - 40) / CANVAS_H;
-  zoom = Math.min(ratioW, ratioH);
-  applyZoom();
-}
-
-function applyZoom() {
-  document.getElementById('zoom-val').textContent = Math.round(zoom * 100) + '%';
-  document.getElementById('canvas-wrapper').style.transform = `scale(${zoom})`;
-}
-
-// ═══════════════════════════════════════════════════════════
-// IMAGE INSERT
-// ═══════════════════════════════════════════════════════════
-function insertImage() {
-  document.getElementById('image-input').click();
-}
-
-function handleImageFile(e) {
-  const file = e.target.files[0];
-  if (!file) return;
-  const reader = new FileReader();
-  reader.onload = (ev) => {
-    const img = new Image();
-    img.onload = () => {
-      saveHistory();
-      const slide = slides[currentSlideIdx];
-      const maxW = Math.min(img.width, 600);
-      const ratio = img.height / img.width;
-      const newObj = {
-        id: genId(), type: 'image',
-        x: 80, y: 80, w: maxW, h: Math.round(maxW * ratio),
-        fill: 'transparent', stroke: 'transparent', strokeWidth: 0,
-        opacity: 1, rotation: 0, _img: img, _src: ev.target.result
-      };
-      slide.objects.push(newObj);
-      selectedId = newObj.id;
-      redraw(); renderSlideList(); updatePropPanel();
-    };
-    img.src = ev.target.result;
-  };
-  reader.readAsDataURL(file);
-  e.target.value = '';
-}
-
-// ═══════════════════════════════════════════════════════════
+// ══════════════════════════════════════════════
 // LAYOUT MODAL
-// ═══════════════════════════════════════════════════════════
-let selectedLayout = 0;
-
-function openThemeModal() {
-  const grid = document.getElementById('theme-grid');
-  grid.innerHTML = '';
-  LAYOUTS.forEach((l, i) => {
-    const card = document.createElement('div');
-    card.className = 'theme-card' + (i === selectedLayout ? ' selected' : '');
-    card.onclick = () => {
-      selectedLayout = i;
-      grid.querySelectorAll('.theme-card').forEach(c => c.classList.remove('selected'));
-      card.classList.add('selected');
-    };
-    const mini = document.createElement('canvas');
-    mini.width = 200; mini.height = 112;
-    const tmpSlide = { bg: l.bg, bg2: l.bg2||l.bg, bgStyle: l.bgStyle||'solid', objects: (l.objects||[]).map(o => ({...o, id: genId()})) };
-    renderSlideToCanvas(tmpSlide, mini, 200/CANVAS_W);
-    card.appendChild(mini);
-    const lbl = document.createElement('div');
-    lbl.style.cssText = 'text-align:center;font-size:11px;color:#9090a8;padding:4px 0';
-    lbl.textContent = l.name;
-    card.appendChild(lbl);
+// ══════════════════════════════════════════════
+let selLayoutIdx=0;
+function openLayoutModal(){
+  const grid=document.getElementById('theme-grid');grid.innerHTML='';
+  LAYOUTS.forEach((l,i)=>{
+    const card=document.createElement('div');card.className='theme-card'+(i===selLayoutIdx?' selected':'');
+    card.addEventListener('click',()=>{selLayoutIdx=i;grid.querySelectorAll('.theme-card').forEach(c=>c.classList.remove('selected'));card.classList.add('selected')});
+    const mini=document.createElement('canvas');mini.width=200;mini.height=113;
+    paintSlide({bg:l.bg,bg2:l.bg2||l.bg,bgStyle:l.bgStyle||'solid',objects:(l.objects||[]).map(o=>({...o,id:genId()}))},mini);
+    card.appendChild(mini);const lbl=document.createElement('div');lbl.className='theme-card-label';lbl.textContent=l.name;card.appendChild(lbl);
     grid.appendChild(card);
   });
-  document.getElementById('modal-backdrop').classList.add('show');
+  document.getElementById('layout-modal').classList.add('show');
+}
+function applyLayout(){saveHistory();const l=LAYOUTS[selLayoutIdx];const s=slides[curIdx];s.bg=l.bg;s.bg2=l.bg2||l.bg;s.bgStyle=l.bgStyle||'solid';s.objects=(l.objects||[]).map(o=>({...o,id:genId(),animation:null}));closeLayoutModal();syncSlideUI();redraw();renderSlideList();updatePropPanel()}
+function closeLayoutModal(){document.getElementById('layout-modal').classList.remove('show')}
+document.getElementById('layout-modal').addEventListener('click',function(e){if(e.target===this)closeLayoutModal()});
+
+// ══════════════════════════════════════════════
+// ANIMATION MODAL
+// ══════════════════════════════════════════════
+function openAnimModal(){
+  buildAnimObjList();buildAnimTypeGrid();updateTimeline();
+  // pre-select currently selected object
+  if(selId){
+    animEditObjId=selId;
+    highlightAnimObjRow(selId);
+    loadAnimConfig(selId);
+  }
+  document.getElementById('anim-modal').classList.add('show');
+}
+function closeAnimModal(){document.getElementById('anim-modal').classList.remove('show')}
+document.getElementById('anim-modal').addEventListener('click',function(e){if(e.target===this)closeAnimModal()});
+
+function objTypeIcon(type){const icons={text:'T',rect:'▭',ellipse:'◯',triangle:'△',star:'★',line:'—',arrow:'→',image:'🖼'};return icons[type]||'?'}
+
+function buildAnimObjList(){
+  const list=document.getElementById('anim-obj-list');list.innerHTML='';
+  const slide=slides[curIdx];
+  if(!slide.objects.length){list.innerHTML='<div style="font-size:12px;color:var(--text3);text-align:center;padding:16px">No objects on this slide</div>';return}
+  slide.objects.forEach(obj=>{
+    const row=document.createElement('div');row.className='anim-obj-row';row.dataset.id=obj.id;
+    const icon=document.createElement('div');icon.className='anim-obj-icon';icon.textContent=objTypeIcon(obj.type);row.appendChild(icon);
+    const info=document.createElement('div');info.className='anim-obj-info';
+    const name=document.createElement('div');name.className='anim-obj-name';
+    name.textContent=obj.type==='text'?`"${(obj.text||'').slice(0,28)}…"`:`${obj.type} (${Math.round(obj.w)}×${Math.round(obj.h)})`;
+    info.appendChild(name);
+    const animBadge=document.createElement('div');animBadge.className='anim-obj-anim';
+    animBadge.textContent=obj.animation&&obj.animation.type?'✨ '+obj.animation.type:'No animation';
+    info.appendChild(animBadge);row.appendChild(info);
+    // order badge
+    const order=document.createElement('div');order.style.cssText='font-size:10px;color:var(--text3);background:var(--surface);border:1px solid var(--border);border-radius:4px;padding:2px 6px;flex-shrink:0';
+    const animObjs=slide.objects.filter(o=>o.animation&&o.animation.type);
+    const oIdx=animObjs.findIndex(o=>o.id===obj.id);
+    order.textContent=oIdx>=0?`#${oIdx+1}`:'—';row.appendChild(order);
+    row.addEventListener('click',()=>{animEditObjId=obj.id;highlightAnimObjRow(obj.id);loadAnimConfig(obj.id)});
+    list.appendChild(row);
+  });
 }
 
-function applyLayout() {
-  saveHistory();
-  const layout = LAYOUTS[selectedLayout];
-  const slide = slides[currentSlideIdx];
-  slide.bg = layout.bg;
-  slide.bg2 = layout.bg2 || layout.bg;
-  slide.bgStyle = layout.bgStyle || 'solid';
-  slide.objects = (layout.objects || []).map(o => ({ ...o, id: genId() }));
-  document.getElementById('bg-color').value = slide.bg;
-  document.getElementById('bg-color2').value = slide.bg2;
-  closeModal();
-  redraw(); renderSlideList(); updatePropPanel();
+function highlightAnimObjRow(id){
+  document.querySelectorAll('.anim-obj-row').forEach(r=>r.classList.toggle('selected',r.dataset.id===id));
 }
 
-function closeModal(e) {
-  if (e && e.target !== document.getElementById('modal-backdrop')) return;
-  document.getElementById('modal-backdrop').classList.remove('show');
+function buildAnimTypeGrid(){
+  const grid=document.getElementById('anim-type-grid');grid.innerHTML='';
+  ANIM_TYPES.forEach(at=>{
+    const card=document.createElement('div');card.className='anim-type-card';card.dataset.id=at.id;
+    card.innerHTML=`<div class="anim-icon">${at.icon}</div><span>${at.label}</span><span style="font-size:9px;color:var(--text3);margin-top:2px">${at.cat}</span>`;
+    card.addEventListener('click',()=>{
+      document.querySelectorAll('.anim-type-card').forEach(c=>c.classList.remove('sel'));
+      card.classList.add('sel');animSelectedType=at.id;
+      document.getElementById('anim-settings').style.display='';
+      document.getElementById('anim-custom-block').style.display=at.id==='custom'?'':'none';
+      updateTimeline();
+    });
+    grid.appendChild(card);
+  });
 }
 
-// ═══════════════════════════════════════════════════════════
-// CONTEXT MENU
-// ═══════════════════════════════════════════════════════════
-function showCtxMenu(e) {
-  const menu = document.getElementById('ctx-menu');
-  menu.style.display = 'block';
-  menu.style.left = e.clientX + 'px';
-  menu.style.top = e.clientY + 'px';
-  setTimeout(() => document.addEventListener('click', hideCtxMenu, { once: true }), 0);
+function loadAnimConfig(objId){
+  const obj=slides[curIdx].objects.find(o=>o.id===objId);if(!obj)return;
+  document.getElementById('anim-selected-name').textContent=
+    obj.type==='text'?`"${(obj.text||'').slice(0,20)}…"`:obj.type;
+  const anim=obj.animation||{};
+  animSelectedType=anim.type||null;
+  // highlight type card
+  document.querySelectorAll('.anim-type-card').forEach(c=>{c.classList.toggle('sel',c.dataset.id===animSelectedType)});
+  if(animSelectedType){
+    document.getElementById('anim-settings').style.display='';
+    document.getElementById('anim-easing').value=anim.easing||'ease';
+    document.getElementById('anim-duration').value=anim.duration||600;
+    document.getElementById('anim-delay').value=anim.delay||0;
+    document.getElementById('anim-direction').value=anim.direction||'normal';
+    document.getElementById('anim-trigger').value=anim.trigger||'on-click';
+    document.getElementById('anim-repeat').value=anim.repeat||'1';
+    // custom
+    document.getElementById('anim-custom-block').style.display=animSelectedType==='custom'?'':'none';
+    if(animSelectedType==='custom'&&anim.custom){
+      document.getElementById('anim-tx').value=anim.custom.tx||0;
+      document.getElementById('anim-ty').value=anim.custom.ty||0;
+      document.getElementById('anim-scale').value=anim.custom.scale||1;
+      document.getElementById('anim-rotate-start').value=anim.custom.rotation||0;
+      document.getElementById('anim-opacity-start').value=anim.custom.opacityStart??0;
+    }
+  } else {document.getElementById('anim-settings').style.display='none'}
 }
 
-function hideCtxMenu() {
-  document.getElementById('ctx-menu').style.display = 'none';
-}
-
-function ctxAction(action) {
-  hideCtxMenu();
-  if (action === 'duplicate') duplicateSelected();
-  else if (action === 'front') bringToFront();
-  else if (action === 'back') sendToBack();
-  else if (action === 'copy') { const slide = slides[currentSlideIdx]; const obj = slide.objects.find(o => o.id === selectedId); if (obj) clipboard = JSON.parse(JSON.stringify({...obj, id: undefined})); }
-  else if (action === 'paste') { if (clipboard) { saveHistory(); const slide = slides[currentSlideIdx]; const n = {...clipboard, id: genId(), x: (clipboard.x||0)+20, y: (clipboard.y||0)+20}; slide.objects.push(n); selectedId = n.id; redraw(); renderSlideList(); updatePropPanel(); } }
-  else if (action === 'delete') deleteSelected();
-}
-
-// ═══════════════════════════════════════════════════════════
-// PRESENT MODE
-// ═══════════════════════════════════════════════════════════
-function startPresent() {
-  const win = window.open('', '_blank', 'fullscreen=yes');
-  let idx = 0;
-  const slidesData = slides;
-
-  const renderPresent = () => {
-    win.document.body.style.cssText = 'margin:0;background:#000;display:flex;align-items:center;justify-content:center;height:100vh;cursor:none;font-family:sans-serif';
-    const c = win.document.createElement('canvas');
-    c.width = CANVAS_W; c.height = CANVAS_H;
-    c.style.cssText = `max-width:100vw;max-height:100vh;object-fit:contain;display:block`;
-    win.document.body.innerHTML = '';
-    win.document.body.appendChild(c);
-
-    // Counter
-    const counter = win.document.createElement('div');
-    counter.style.cssText = 'position:fixed;bottom:16px;right:16px;color:rgba(255,255,255,.4);font-size:14px';
-    counter.textContent = `${idx + 1} / ${slidesData.length}`;
-    win.document.body.appendChild(counter);
-
-    renderSlideToCanvas(slidesData[idx], c, 1);
+function saveAnimation(){
+  if(!animEditObjId){alert('Select an object first.');return}
+  if(!animSelectedType){alert('Select an animation type.');return}
+  const obj=slides[curIdx].objects.find(o=>o.id===animEditObjId);if(!obj)return;
+  obj.animation={
+    type:animSelectedType,
+    easing:document.getElementById('anim-easing').value,
+    duration:parseInt(document.getElementById('anim-duration').value)||600,
+    delay:parseInt(document.getElementById('anim-delay').value)||0,
+    direction:document.getElementById('anim-direction').value,
+    trigger:document.getElementById('anim-trigger').value,
+    repeat:document.getElementById('anim-repeat').value,
+    custom:animSelectedType==='custom'?{
+      tx:parseFloat(document.getElementById('anim-tx').value)||0,
+      ty:parseFloat(document.getElementById('anim-ty').value)||0,
+      scale:parseFloat(document.getElementById('anim-scale').value)||1,
+      rotation:parseFloat(document.getElementById('anim-rotate-start').value)||0,
+      opacityStart:parseFloat(document.getElementById('anim-opacity-start').value)
+    }:null
   };
+  // refresh UI
+  buildAnimObjList();updateTimeline();updatePropPanel();renderSlideList();redraw();
+  highlightAnimObjRow(animEditObjId);
+  // flash confirmation
+  const btn=document.querySelector('#anim-modal .btn-primary');btn.textContent='✓ Saved!';btn.style.background='var(--accent3)';btn.style.borderColor='var(--accent3)';
+  setTimeout(()=>{btn.textContent='Apply Animation';btn.style.background='';btn.style.borderColor=''},1400);
+}
 
-  renderPresent();
-  win.document.addEventListener('keydown', (e) => {
-    if (e.key === 'ArrowRight' || e.key === ' ') { if (idx < slidesData.length - 1) { idx++; renderPresent(); } }
-    if (e.key === 'ArrowLeft') { if (idx > 0) { idx--; renderPresent(); } }
-    if (e.key === 'Escape') win.close();
+function removeObjAnimation(){
+  const obj=slides[curIdx].objects.find(o=>o.id===selId);
+  if(!obj)return;obj.animation=null;
+  updatePropPanel();renderSlideList();redraw();
+  if(document.getElementById('anim-modal').classList.contains('show')){buildAnimObjList();updateTimeline()}
+}
+function removeAllAnimations(){if(!confirm('Remove all animations from this slide?'))return;slides[curIdx].objects.forEach(o=>o.animation=null);updatePropPanel();renderSlideList();redraw();updateAnimBadges()}
+function updateAnimBadges(){renderSlideList()}
+
+function updateTimeline(){
+  const slide=slides[curIdx];
+  const animated=slide.objects.filter(o=>o.animation&&o.animation.type);
+  const tl=document.getElementById('anim-timeline');
+  const rows=document.getElementById('timeline-rows');
+  if(!animated.length){tl.style.display='none';return}
+  tl.style.display='';rows.innerHTML='';
+  const maxEnd=Math.max(...animated.map(o=>(o.animation.delay||0)+(o.animation.duration||600)));
+  animated.forEach((obj,i)=>{
+    const a=obj.animation;
+    const startPct=(a.delay||0)/maxEnd*100;
+    const widPct=(a.duration||600)/maxEnd*100;
+    const row=document.createElement('div');row.className='timeline-row';
+    row.innerHTML=`
+      <div class="timeline-order" title="Drag to reorder">${i+1}</div>
+      <div style="flex:1;min-width:0;font-size:11px;color:var(--text2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-left:8px">
+        ${obj.type==='text'?'"'+(obj.text||'').slice(0,18)+'…"':obj.type}
+      </div>
+      <div style="width:100px;font-size:10px;color:var(--accent);margin-left:8px">${a.type}</div>
+      <div class="timeline-bar-track" style="margin-left:8px" title="${a.delay}ms delay · ${a.duration}ms">
+        <div class="timeline-bar" style="left:${startPct}%;width:${Math.max(4,widPct)}%"></div>
+      </div>
+      <div style="width:60px;font-size:10px;color:var(--text3);margin-left:8px">${a.delay}ms</div>`;
+    row.addEventListener('click',()=>{animEditObjId=obj.id;highlightAnimObjRow(obj.id);loadAnimConfig(obj.id)});
+    rows.appendChild(row);
   });
-  win.document.addEventListener('click', () => {
-    if (idx < slidesData.length - 1) { idx++; renderPresent(); } else win.close();
-  });
 }
 
-// ═══════════════════════════════════════════════════════════
-// EXPORT
-// ═══════════════════════════════════════════════════════════
-function exportHTML() {
-  const parts = slides.map((slide, i) => {
-    const c = document.createElement('canvas');
-    c.width = CANVAS_W; c.height = CANVAS_H;
-    renderSlideToCanvas(slide, c, 1);
-    return `<div class="slide" id="s${i}" style="display:${i===0?'flex':'none'};align-items:center;justify-content:center;width:100vw;height:100vh;background:#000"><img src="${c.toDataURL()}" style="max-width:100%;max-height:100%;object-fit:contain"></div>`;
-  }).join('\n');
-
-  const html = `<!DOCTYPE html><html><head><title>${document.getElementById('file-name').value}</title><style>*{margin:0;padding:0;box-sizing:border-box}body{background:#000;overflow:hidden}#counter{position:fixed;bottom:16px;right:16px;color:rgba(255,255,255,.4);font-size:14px;font-family:sans-serif}</style></head><body>${parts}<div id="counter">1 / ${slides.length}</div><script>let i=0;const s=document.querySelectorAll('.slide');const upd=()=>{s.forEach((e,j)=>e.style.display=j===i?'flex':'none');document.getElementById('counter').textContent=(i+1)+' / '+s.length};document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' '){if(i<s.length-1){i++;upd()}}if(e.key==='ArrowLeft'){if(i>0){i--;upd()}}});document.addEventListener('click',()=>{if(i<s.length-1){i++;upd()}});<\/script></body></html>`;
-
-  const a = document.createElement('a');
-  a.href = 'data:text/html;charset=utf-8,' + encodeURIComponent(html);
-  a.download = (document.getElementById('file-name').value || 'presentation') + '.html';
-  a.click();
+// ══════════════════════════════════════════════
+// ANIMATION PREVIEW ENGINE
+// ══════════════════════════════════════════════
+function calcAnimState(anim,t){
+  // t = 0..1 progress
+  const easeFn=EASINGS[anim.easing]||EASINGS['ease'];
+  const p=easeFn(clamp(t,0,1));
+  const state={opacity:1,tx:0,ty:0,scaleX:1,scaleY:1,rotation:0,clipW:null,charLimit:undefined};
+  switch(anim.type){
+    case 'fade-in':   state.opacity=p; break;
+    case 'fade-out':  state.opacity=1-p; break;
+    case 'slide-left': state.tx=-200*(1-p); state.opacity=p; break;
+    case 'slide-right':state.tx= 200*(1-p); state.opacity=p; break;
+    case 'slide-up':  state.ty= 120*(1-p); state.opacity=p; break;
+    case 'slide-down':state.ty=-120*(1-p); state.opacity=p; break;
+    case 'zoom-in':  state.scaleX=0.1+p*0.9; state.scaleY=0.1+p*0.9; state.opacity=p; break;
+    case 'zoom-out': state.scaleX=1+(1-p); state.scaleY=1+(1-p); state.opacity=1-p; break;
+    case 'spin':     state.rotation=360*p; break;
+    case 'bounce':   state.ty=-50*Math.sin(p*Math.PI*2); break;
+    case 'flip-x':   state.scaleX=Math.cos(p*Math.PI); break;
+    case 'flip-y':   state.scaleY=Math.cos(p*Math.PI); break;
+    case 'shake':    state.tx=12*Math.sin(p*Math.PI*8)*(1-p); break;
+    case 'pulse':    const s=1+0.2*Math.sin(p*Math.PI*4); state.scaleX=s; state.scaleY=s; break;
+    case 'swing':    state.rotation=20*Math.sin(p*Math.PI*3)*(1-p); break;
+    case 'wipe-left': state.clipW=p; break;
+    case 'wipe-right':state.clipW=p; break;
+    case 'typewriter': {
+      // count total chars across all lines
+      break; // handled below per object
+    }
+    case 'custom': {
+      const c2=anim.custom||{};
+      state.opacity=(c2.opacityStart??0)+(1-(c2.opacityStart??0))*p;
+      state.tx=(c2.tx||0)*(1-p); state.ty=(c2.ty||0)*(1-p);
+      const sc2=c2.scale??1; state.scaleX=sc2+(1-sc2)*p; state.scaleY=sc2+(1-sc2)*p;
+      state.rotation=(c2.rotation||0)*(1-p); break;
+    }
+  }
+  return state;
 }
 
-// ═══════════════════════════════════════════════════════════
-// STATUS
-// ═══════════════════════════════════════════════════════════
-function updateStatus() {
-  const slide = slides[currentSlideIdx];
-  document.getElementById('slide-counter').textContent = `Slide ${currentSlideIdx + 1} of ${slides.length}`;
-  document.getElementById('obj-count').textContent = `${slide.objects.length} object${slide.objects.length !== 1 ? 's' : ''}`;
+let previewRAF=null;
+function previewAnimations(){
+  const slide=slides[curIdx];
+  const animated=slide.objects.filter(o=>o.animation&&o.animation.type);
+  if(!animated.length){alert('No animations on this slide. Add animations via the Animation Editor.');return}
+  stopPreview();
+  // build order: sort by delay
+  const sorted=[...animated].sort((a,b)=>(a.animation.delay||0)-(b.animation.delay||0));
+  const maxEnd=Math.max(...sorted.map(o=>(o.animation.delay||0)+(o.animation.duration||600)))+200;
+  const startT=performance.now();
+  // state map
+  const stateMap={}; // id -> current animState
+  sorted.forEach(o=>stateMap[o.id]={done:false,state:null});
+
+  function frame(now){
+    const elapsed=now-startT;
+    ctx.clearRect(0,0,CW,CH);
+    paintSlide(slide,canvas);
+    // paint non-animated objects normally
+    slide.objects.forEach(obj=>{
+      if(!obj.animation||!obj.animation.type)paintObj(ctx,obj,1,false);
+    });
+    // paint animated objects
+    sorted.forEach(obj=>{
+      const a=obj.animation;
+      const delay=a.delay||0;
+      const dur=a.duration||600;
+      const local=elapsed-delay;
+      let t=local<0?0:Math.min(local/dur,1);
+      // handle repeat
+      if(a.repeat==='infinite') t=(local%dur)/dur;
+      else{const reps=parseInt(a.repeat)||1;const totalDur=dur*reps;t=clamp(elapsed-delay,0,totalDur)/totalDur}
+      const animState=calcAnimState(a,t);
+      if(a.type==='typewriter'&&obj.type==='text'){
+        const totalChars=(obj.text||'').length;
+        const localP=clamp((elapsed-delay)/dur,0,1);
+        animState.charLimit=Math.round(totalChars*localP);
+      }
+      paintObj(ctx,obj,1,obj.id===selId,animState);
+    });
+    if(elapsed<maxEnd) previewRAF=requestAnimationFrame(frame);
+    else{redraw();previewRAF=null}
+  }
+  previewRAF=requestAnimationFrame(frame);
 }
 
-// ═══════════════════════════════════════════════════════════
-// KEYBOARD SHORTCUTS
-// ═══════════════════════════════════════════════════════════
-document.addEventListener('keydown', (e) => {
-  const tag = document.activeElement.tagName;
-  if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+function previewSingleAnim(){
+  if(!animEditObjId){alert('Select an object first.');return}
+  if(!animSelectedType){alert('Select an animation type.');return}
+  // build temp anim config
+  const tmpAnim={
+    type:animSelectedType,
+    easing:document.getElementById('anim-easing').value,
+    duration:parseInt(document.getElementById('anim-duration').value)||600,
+    delay:0,direction:'normal',repeat:'1',
+    custom:animSelectedType==='custom'?{
+      tx:parseFloat(document.getElementById('anim-tx').value)||0,
+      ty:parseFloat(document.getElementById('anim-ty').value)||0,
+      scale:parseFloat(document.getElementById('anim-scale').value)||1,
+      rotation:parseFloat(document.getElementById('anim-rotate-start').value)||0,
+      opacityStart:parseFloat(document.getElementById('anim-opacity-start').value)
+    }:null
+  };
+  const obj=slides[curIdx].objects.find(o=>o.id===animEditObjId);if(!obj)return;
+  stopPreview();
+  const startT=performance.now();
+  function frame(now){
+    const t=Math.min((now-startT)/tmpAnim.duration,1);
+    redraw();
+    const animState=calcAnimState(tmpAnim,t);
+    if(tmpAnim.type==='typewriter'&&obj.type==='text'){
+      animState.charLimit=Math.round((obj.text||'').length*t);
+    }
+    paintObj(ctx,obj,1,true,animState);
+    if(t<1) previewRAF=requestAnimationFrame(frame);
+    else{redraw();previewRAF=null}
+  }
+  previewRAF=requestAnimationFrame(frame);
+}
 
-  if (e.ctrlKey || e.metaKey) {
-    if (e.key === 'z') { e.preventDefault(); undo(); }
-    else if (e.key === 'y') { e.preventDefault(); redo(); }
-    else if (e.key === 'd') { e.preventDefault(); duplicateSelected(); }
-    else if (e.key === 'c') { const slide = slides[currentSlideIdx]; const obj = slide.objects.find(o => o.id === selectedId); if (obj) clipboard = JSON.parse(JSON.stringify({...obj, id: undefined})); }
-    else if (e.key === 'v') { ctxAction('paste'); }
-    else if (e.key === 'a') { e.preventDefault(); /* select all placeholder */ }
-  } else {
-    if (e.key === 'Delete' || e.key === 'Backspace') deleteSelected();
-    if (e.key === 'Escape') { selectedId = null; tool = 'select'; redraw(); updatePropPanel(); }
-    if (e.key === 'F5') { e.preventDefault(); startPresent(); }
-    // Tool shortcuts
-    if (e.key === 'v' || e.key === 'V') setTool('select');
-    if (e.key === 't' || e.key === 'T') setTool('text');
-    if (e.key === 'r' || e.key === 'R') setTool('rect');
-    if (e.key === 'e' || e.key === 'E') setTool('ellipse');
-    if (e.key === 'a' || e.key === 'A') setTool('arrow');
-    // Arrow nudge
-    if (selectedId) {
-      const slide = slides[currentSlideIdx];
-      const obj = slide.objects.find(o => o.id === selectedId);
-      if (obj) {
-        const step = e.shiftKey ? 10 : 1;
-        if (e.key === 'ArrowLeft') { obj.x -= step; redraw(); updatePropPanel(); }
-        if (e.key === 'ArrowRight') { obj.x += step; redraw(); updatePropPanel(); }
-        if (e.key === 'ArrowUp') { obj.y -= step; redraw(); updatePropPanel(); }
-        if (e.key === 'ArrowDown') { obj.y += step; redraw(); updatePropPanel(); }
+function stopPreview(){if(previewRAF){cancelAnimationFrame(previewRAF);previewRAF=null}}
+
+// ══════════════════════════════════════════════
+// SLIDE TRANSITIONS (present mode)
+// ══════════════════════════════════════════════
+function applyCanvasTransition(fromImgData,toImgData,type,dur,done){
+  const startT=performance.now();
+  const tc=document.createElement('canvas');tc.width=CW;tc.height=CH;
+  const tc2=tc.getContext('2d');
+
+  function frame(now){
+    const t=Math.min((now-startT)/dur,1);
+    tc2.clearRect(0,0,CW,CH);
+    switch(type){
+      case 'fade':
+        tc2.globalAlpha=1;tc2.putImageData(fromImgData,0,0);
+        tc2.globalAlpha=t;tc2.putImageData(toImgData,0,0);tc2.globalAlpha=1; break;
+      case 'slide-left':
+        tc2.drawImage(createImageFromData(fromImgData),-CW*t,0);
+        tc2.drawImage(createImageFromData(toImgData),CW*(1-t),0); break;
+      case 'slide-right':
+        tc2.drawImage(createImageFromData(fromImgData),CW*t,0);
+        tc2.drawImage(createImageFromData(toImgData),-CW*(1-t),0); break;
+      case 'slide-up':
+        tc2.drawImage(createImageFromData(fromImgData),0,-CH*t);
+        tc2.drawImage(createImageFromData(toImgData),0,CH*(1-t)); break;
+      case 'zoom-in':
+        const zs=1+t*0.3;
+        tc2.save();tc2.translate(CW/2,CH/2);tc2.scale(zs,zs);tc2.globalAlpha=1-t;
+        tc2.drawImage(createImageFromData(fromImgData),-CW/2,-CH/2);tc2.restore();
+        tc2.globalAlpha=t;tc2.drawImage(createImageFromData(toImgData),0,0);tc2.globalAlpha=1; break;
+      case 'wipe':
+        tc2.drawImage(createImageFromData(fromImgData),0,0);
+        tc2.drawImage(createImageFromData(toImgData),0,0,CW*t,CH,0,0,CW*t,CH); break;
+      default:// dissolve / flip / others → fade
+        tc2.putImageData(fromImgData,0,0);tc2.globalAlpha=t;tc2.putImageData(toImgData,0,0);tc2.globalAlpha=1;
+    }
+    ctx.clearRect(0,0,CW,CH);ctx.drawImage(tc,0,0);
+    if(t<1)requestAnimationFrame(frame);else done();
+  }
+  requestAnimationFrame(frame);
+}
+function createImageFromData(data){const t=document.createElement('canvas');t.width=CW;t.height=CH;t.getContext('2d').putImageData(data,0,0);return t}
+
+// ══════════════════════════════════════════════
+// PRESENT MODE
+// ══════════════════════════════════════════════
+function startPresent(){
+  const win=window.open('','_blank');
+  if(!win){alert('Pop-up blocked. Allow pop-ups and try again.');return}
+  const snap=JSON.parse(JSON.stringify(slides,(k,v)=>k==='_img'?undefined:v));
+  const imgCache={};slides.forEach(s=>s.objects.forEach(o=>{if(o._img)imgCache[o.id]=o._img}));
+  snap.forEach(s=>s.objects.forEach(o=>{if(imgCache[o.id])o._img=imgCache[o.id]}));
+  let pidx=0,animating=false;
+
+  win.document.write(`<!DOCTYPE html><html><head><title>Presenting…</title>
+  <style>*{margin:0;padding:0;box-sizing:border-box}body{background:#000;overflow:hidden;display:flex;align-items:center;justify-content:center;height:100vh}
+  canvas{max-width:100vw;max-height:100vh;display:block}
+  #ctr{position:fixed;bottom:14px;right:18px;color:rgba(255,255,255,.4);font:13px sans-serif}
+  #hint{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);color:rgba(255,255,255,.25);font:11px sans-serif}
+  #progress{position:fixed;top:0;left:0;height:3px;background:rgba(108,99,255,.7);transition:width .3s;width:0}
+  </style></head><body>
+  <div id="progress"></div>
+  <canvas id="pc" width="${CW}" height="${CH}"></canvas>
+  <div id="ctr">1 / ${snap.length}</div>
+  <div id="hint">← → Space·Click navigate · Esc exit</div>
+  </body></html>`);win.document.close();
+
+  function renderPSlide(idx,doAnim){
+    const s=snap[idx];
+    const pc=win.document.getElementById('pc');if(!pc)return;
+    const wc=pc.getContext('2d');
+    win.document.getElementById('ctr').textContent=(idx+1)+' / '+snap.length;
+    win.document.getElementById('progress').style.width=((idx+1)/snap.length*100)+'%';
+
+    if(doAnim&&idx>0){
+      const prev=snap[idx-1];const prevC=document.createElement('canvas');prevC.width=CW;prevC.height=CH;paintSlide(prev,prevC);
+      const fromD=prevC.getContext('2d').getImageData(0,0,CW,CH);
+      const nextC=document.createElement('canvas');nextC.width=CW;nextC.height=CH;paintSlide(s,nextC);
+      const toD=nextC.getContext('2d').getImageData(0,0,CW,CH);
+      const type=s.transition||'none';const dur=s.transitionDur||600;
+      if(type!=='none'){
+        animating=true;
+        // render to win canvas
+        const tmpC=document.createElement('canvas');tmpC.width=CW;tmpC.height=CH;
+        const startT=performance.now();
+        function tf(now){
+          const t=Math.min((now-startT)/dur,1);
+          const tc2=tmpC.getContext('2d');tc2.clearRect(0,0,CW,CH);
+          switch(type){
+            case 'fade': tc2.putImageData(fromD,0,0);tc2.globalAlpha=t;tc2.putImageData(toD,0,0);tc2.globalAlpha=1; break;
+            case 'slide-left': {const ci=document.createElement('canvas');ci.width=CW;ci.height=CH;ci.getContext('2d').putImageData(fromD,0,0);const ci2=document.createElement('canvas');ci2.width=CW;ci2.height=CH;ci2.getContext('2d').putImageData(toD,0,0);tc2.drawImage(ci,-CW*t,0);tc2.drawImage(ci2,CW*(1-t),0);break}
+            case 'slide-right': {const ci=document.createElement('canvas');ci.width=CW;ci.height=CH;ci.getContext('2d').putImageData(fromD,0,0);const ci2=document.createElement('canvas');ci2.width=CW;ci2.height=CH;ci2.getContext('2d').putImageData(toD,0,0);tc2.drawImage(ci,CW*t,0);tc2.drawImage(ci2,-CW*(1-t),0);break}
+            case 'slide-up': {const ci=document.createElement('canvas');ci.width=CW;ci.height=CH;ci.getContext('2d').putImageData(fromD,0,0);const ci2=document.createElement('canvas');ci2.width=CW;ci2.height=CH;ci2.getContext('2d').putImageData(toD,0,0);tc2.drawImage(ci,0,-CH*t);tc2.drawImage(ci2,0,CH*(1-t));break}
+            case 'zoom-in': {const ci=document.createElement('canvas');ci.width=CW;ci.height=CH;ci.getContext('2d').putImageData(fromD,0,0);const ci2=document.createElement('canvas');ci2.width=CW;ci2.height=CH;ci2.getContext('2d').putImageData(toD,0,0);const zs=1+t*.4;tc2.save();tc2.translate(CW/2,CH/2);tc2.scale(zs,zs);tc2.globalAlpha=1-t;tc2.drawImage(ci,-CW/2,-CH/2);tc2.restore();tc2.globalAlpha=t;tc2.drawImage(ci2,0,0);tc2.globalAlpha=1;break}
+            default: tc2.putImageData(fromD,0,0);tc2.globalAlpha=t;tc2.putImageData(toD,0,0);tc2.globalAlpha=1;
+          }
+          wc.drawImage(tmpC,0,0);
+          if(t<1)win.requestAnimationFrame(tf);
+          else{paintSlide(s,pc);runSlideAnims(s,pc,wc);animating=false}
+        }
+        win.requestAnimationFrame(tf);return;
       }
     }
+    paintSlide(s,pc);
+    runSlideAnims(s,pc,wc);
+  }
+
+  function runSlideAnims(s,pc,wc){
+    const animated=s.objects.filter(o=>o.animation&&o.animation.type&&(o.animation.trigger==='auto'||o.animation.trigger==='with-prev'));
+    if(!animated.length)return;
+    const maxEnd=Math.max(...animated.map(o=>(o.animation.delay||0)+(o.animation.duration||600)))+200;
+    const startT=performance.now();
+    function frame(now){
+      const elapsed=now-startT;
+      paintSlide(s,pc);s.objects.forEach(obj=>{
+        if(!obj.animation||!obj.animation.type||!(obj.animation.trigger==='auto'||obj.animation.trigger==='with-prev')){
+          paintObj(pc.getContext('2d'),obj,1,false);return;
+        }
+        const a=obj.animation;const delay=a.delay||0;const dur=a.duration||600;
+        const local=elapsed-delay;const t=local<0?0:Math.min(local/dur,1);
+        const animState=calcAnimState(a,t);
+        if(a.type==='typewriter'&&obj.type==='text')animState.charLimit=Math.round((obj.text||'').length*t);
+        paintObj(pc.getContext('2d'),obj,1,false,animState);
+      });
+      if(elapsed<maxEnd)win.requestAnimationFrame(frame);
+    }
+    win.requestAnimationFrame(frame);
+  }
+
+  function advance(){if(animating)return;if(pidx<snap.length-1){pidx++;renderPSlide(pidx,true)}else win.close()}
+  function back(){if(animating)return;if(pidx>0){pidx--;renderPSlide(pidx,false)}}
+
+  win.addEventListener('keydown',function h(e){
+    if(!win.document.getElementById('pc')){win.removeEventListener('keydown',h);return}
+    if(e.key==='ArrowRight'||e.key===' ')advance();
+    else if(e.key==='ArrowLeft')back();
+    else if(e.key==='Escape')win.close();
+    e.preventDefault();
+  });
+  win.addEventListener('click',function h(){if(!win.document.getElementById('pc')){win.removeEventListener('click',h);return}advance()});
+  renderPSlide(0,false);
+
+  // auto-advance
+  function checkAutoAdvance(){
+    if(!win.document.getElementById('pc'))return;
+    const s=snap[pidx];if(s.autoDelay>0&&!animating){
+      setTimeout(()=>{if(pidx<snap.length-1){pidx++;renderPSlide(pidx,true);checkAutoAdvance()}},s.autoDelay);
+    }
+  }
+  checkAutoAdvance();
+}
+
+// ══════════════════════════════════════════════
+// EXPORT HTML
+// ══════════════════════════════════════════════
+function exportHTML(){
+  const imgs=slides.map(slide=>{const tc=document.createElement('canvas');tc.width=CW;tc.height=CH;paintSlide(slide,tc);return tc.toDataURL('image/jpeg',.92)});
+  const slideHTML=imgs.map((src,i)=>`<div class="s" id="s${i}" style="display:${i===0?'flex':'none'}"><img src="${src}"></div>`).join('\n');
+  const title=document.getElementById('file-name').value||'Presentation';
+  const navScript=[
+    'var i=0,sl=document.querySelectorAll(".s");',
+    'function go(n){sl[i].style.display="none";i=Math.max(0,Math.min(sl.length-1,n));sl[i].style.display="flex";document.getElementById("ct").textContent=(i+1)+" / "+sl.length;}',
+    'document.addEventListener("keydown",function(e){if(e.key==="ArrowRight"||e.key===" ")go(i+1);else if(e.key==="ArrowLeft")go(i-1);else if(e.key==="Escape")window.close();});',
+    'document.addEventListener("click",function(){go(i+1);});'
+  ].join('');
+  const html=`<!DOCTYPE html>\n<html>\n<head><meta charset="UTF-8"><title>${title}</title>\n<style>*{margin:0;padding:0;box-sizing:border-box}body{background:#000;overflow:hidden}.s{display:none;align-items:center;justify-content:center;width:100vw;height:100vh}.s img{max-width:100%;max-height:100%;object-fit:contain}#ct{position:fixed;bottom:14px;right:18px;color:rgba(255,255,255,.4);font:13px sans-serif;font-family:sans-serif}#pb{position:fixed;top:0;left:0;height:3px;background:rgba(108,99,255,.7)}</style></head>\n<body>\n${slideHTML}\n<div id="ct">1 / ${slides.length}</div><div id="pb"></div>\n<script>${navScript}<\/script>\n</body>\n</html>`;
+  const a=document.createElement('a');a.href='data:text/html;charset=utf-8,'+encodeURIComponent(html);a.download=title+'.html';a.click();
+}
+
+// ══════════════════════════════════════════════
+// CONTEXT MENU
+// ══════════════════════════════════════════════
+function showCtxMenu(e){
+  const menu=document.getElementById('ctx-menu');menu.style.display='block';
+  const mw=168,mh=190;let left=e.clientX,top=e.clientY;
+  if(left+mw>window.innerWidth)left=window.innerWidth-mw-8;
+  if(top+mh>window.innerHeight)top=window.innerHeight-mh-8;
+  menu.style.left=left+'px';menu.style.top=top+'px';
+  setTimeout(()=>{document.addEventListener('click',hideCtxMenu,{once:true});document.addEventListener('contextmenu',hideCtxMenu,{once:true})},0);
+}
+function hideCtxMenu(){document.getElementById('ctx-menu').style.display='none'}
+function ctxAction(action){
+  hideCtxMenu();const slide=slides[curIdx];const obj=slide.objects.find(o=>o.id===selId);
+  if(action==='duplicate')duplicateSelected();
+  else if(action==='front')bringToFront();
+  else if(action==='back')sendToBack();
+  else if(action==='animObj'){if(selId){animEditObjId=selId;openAnimModal()}}
+  else if(action==='copy'){if(obj){clipboard=JSON.parse(JSON.stringify(obj,(k,v)=>k==='_img'?undefined:v));if(obj._img)clipboard._imgRef=obj._img}}
+  else if(action==='paste'){if(clipboard){saveHistory();const n={...clipboard,id:genId(),x:(clipboard.x||0)+24,y:(clipboard.y||0)+24};delete n._imgRef;if(clipboard._imgRef)n._img=clipboard._imgRef;slide.objects.push(n);selId=n.id;redraw();renderSlideList();updatePropPanel()}}
+  else if(action==='delete')deleteSelected();
+}
+
+// ══════════════════════════════════════════════
+// STATUS
+// ══════════════════════════════════════════════
+function updateStatus(){
+  const s=slides[curIdx];
+  document.getElementById('slide-counter').textContent='Slide '+(curIdx+1)+' / '+slides.length;
+  document.getElementById('obj-count').textContent=s.objects.length+' object'+(s.objects.length!==1?'s':'');
+}
+
+// ══════════════════════════════════════════════
+// KEYBOARD
+// ══════════════════════════════════════════════
+document.addEventListener('keydown',e=>{
+  const tag=document.activeElement.tagName.toLowerCase();
+  const isInput=tag==='input'||tag==='textarea'||tag==='select';
+  if(e.ctrlKey||e.metaKey){
+    switch(e.key.toLowerCase()){
+      case 'z':e.preventDefault();undo();break;case 'y':e.preventDefault();redo();break;
+      case 'd':e.preventDefault();duplicateSelected();break;case 'm':e.preventDefault();addSlide();break;
+      case 'b':if(!isInput){e.preventDefault();toggleTextStyle('bold')}break;
+      case 'i':if(!isInput){e.preventDefault();toggleTextStyle('italic')}break;
+      case 'u':if(!isInput){e.preventDefault();toggleTextStyle('underline')}break;
+      case 'c':if(!isInput){const obj=slides[curIdx].objects.find(o=>o.id===selId);if(obj){clipboard=JSON.parse(JSON.stringify(obj,(k,v)=>k==='_img'?undefined:v));if(obj._img)clipboard._imgRef=obj._img}}break;
+      case 'v':if(!isInput){e.preventDefault();ctxAction('paste')}break;
+    }
+    return;
+  }
+  if(isInput)return;
+  switch(e.key){
+    case 'Delete':case 'Backspace':deleteSelected();break;
+    case 'Escape':selId=null;setTool('select');redraw();updatePropPanel();break;
+    case 'F5':e.preventDefault();startPresent();break;
+    case 'v':case 'V':setTool('select');break;
+    case 't':case 'T':setTool('text');break;
+    case 'r':case 'R':setTool('rect');break;
+    case 'e':case 'E':setTool('ellipse');break;
+    case 'l':case 'L':setTool('line');break;
+    case 'w':case 'W':setTool('arrow');break;
+    case 'i':case 'I':insertImage();break;
+    case 'ArrowLeft':case 'ArrowRight':case 'ArrowUp':case 'ArrowDown':
+      if(selId){
+        e.preventDefault();const obj=slides[curIdx].objects.find(o=>o.id===selId);
+        if(obj){const step=e.shiftKey?10:1;if(e.key==='ArrowLeft')obj.x-=step;if(e.key==='ArrowRight')obj.x+=step;if(e.key==='ArrowUp')obj.y-=step;if(e.key==='ArrowDown')obj.y+=step;redraw();updatePropPanel()}
+      } else {if(e.key==='ArrowLeft'&&curIdx>0)goTo(curIdx-1);if(e.key==='ArrowRight'&&curIdx<slides.length-1)goTo(curIdx+1)}
+      break;
   }
 });
 
-// Slide notes save
-document.getElementById('slide-notes').addEventListener('input', () => {
-  slides[currentSlideIdx].notes = document.getElementById('slide-notes').value;
-});
+// notes
+document.getElementById('slide-notes').addEventListener('input',()=>{slides[curIdx].notes=document.getElementById('slide-notes').value});
 
-// ═══════════════════════════════════════════════════════════
-// UTILITY
-// ═══════════════════════════════════════════════════════════
-function genId() {
-  return Math.random().toString(36).slice(2) + Date.now().toString(36);
-}
-
-// ═══════════════════════════════════════════════════════════
+// ══════════════════════════════════════════════
 // INIT
-// ═══════════════════════════════════════════════════════════
-function init() {
-  // Start with title slide
-  slides = [createSlide(1)];
-  saveHistory();
-  switchSlide(0);
-  resetZoom();
-
-  // Grid draw indicator (subtle)
-  canvas.addEventListener('mousemove', () => {});
-
-  console.log('✅ SlideForge initialized');
+// ══════════════════════════════════════════════
+function init(){
+  slides=[makeSlide(1)];saveHistory();goTo(0);resetZoom();
+  console.log('✅ SlideForge + Animation Engine ready');
 }
-
 init();
 </script>
 </body>
